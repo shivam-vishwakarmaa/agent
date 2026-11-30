@@ -14,8 +14,28 @@ class SessionStore {
   constructor() {
     this.ensureDirs();
     this.profile = this.loadProfile();
-    this.activeSession = null;
+    this.activeSession = this.loadLatestSession();
     this.globalAnswerHistory = this.loadAnswerHistory();
+  }
+
+  loadLatestSession() {
+    try {
+      if (!fs.existsSync(SESSIONS_DIR)) return null;
+      const files = fs.readdirSync(SESSIONS_DIR).filter(f => f.endsWith('.json'));
+      if (files.length === 0) return null;
+      files.sort((a, b) => {
+        const statA = fs.statSync(path.join(SESSIONS_DIR, a));
+        const statB = fs.statSync(path.join(SESSIONS_DIR, b));
+        return statB.mtimeMs - statA.mtimeMs;
+      });
+      const latestFile = path.join(SESSIONS_DIR, files[0]);
+      const session = JSON.parse(fs.readFileSync(latestFile, 'utf-8'));
+      const ageMs = Date.now() - new Date(session.updatedAt || session.createdAt).getTime();
+      if (ageMs < 2 * 60 * 60 * 1000) {
+        return session;
+      }
+    } catch (e) {}
+    return null;
   }
 
   ensureDirs() {
@@ -35,7 +55,7 @@ class SessionStore {
         if (!parsed.resumes) parsed.resumes = [];
         if (!parsed.credentials) {
           parsed.credentials = {
-            accountEmail: parsed.personal?.email || 'shivamvishwa844@gmail.com',
+            accountEmail: parsed.personal?.email || '',
             defaultPassword: '',
             savePasswords: true
           };
@@ -75,7 +95,7 @@ class SessionStore {
         portfolioUrl: ''
       },
       credentials: {
-        accountEmail: 'shivamvishwa844@gmail.com',
+        accountEmail: '',
         defaultPassword: '',
         savePasswords: true
       },
@@ -130,7 +150,7 @@ class SessionStore {
 
   getCredentials() {
     return this.profile.credentials || {
-      accountEmail: this.profile.personal?.email || 'shivamvishwa844@gmail.com',
+      accountEmail: this.profile.personal?.email || '',
       defaultPassword: '',
       savePasswords: true
     };
@@ -287,6 +307,7 @@ class SessionStore {
       errorDetails: null,
       logs: [],
       screenshots: [],
+      snapshots: [],
       confirmationReceipt: null,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString()
@@ -294,6 +315,41 @@ class SessionStore {
 
     this.saveActiveSession();
     return this.activeSession;
+  }
+
+  addSnapshot({ filename, step = 1, title = '', action = '', fieldsCount = 0, category = 'AUTOFILL' }) {
+    if (!this.activeSession) return null;
+    if (!this.activeSession.snapshots) this.activeSession.snapshots = [];
+    if (!this.activeSession.screenshots) this.activeSession.screenshots = [];
+
+    const snapshotObj = {
+      id: `snap_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
+      filename,
+      url: `/screenshots/${filename}`,
+      step,
+      title: title || `Step ${step}: Form Action Executed`,
+      action: action || `Automated interaction by agent (Step ${step})`,
+      fieldsCount,
+      category,
+      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+    };
+
+    this.activeSession.snapshots.push(snapshotObj);
+    if (!this.activeSession.screenshots.includes(filename)) {
+      this.activeSession.screenshots.push(filename);
+    }
+    this.activeSession.updatedAt = new Date().toISOString();
+    this.saveActiveSession();
+    return snapshotObj;
+  }
+
+  purgeSessionSnapshots() {
+    if (this.activeSession) {
+      this.activeSession.snapshots = [];
+      this.activeSession.screenshots = [];
+      this.activeSession.updatedAt = new Date().toISOString();
+      this.saveActiveSession();
+    }
   }
 
   getActiveSession() {

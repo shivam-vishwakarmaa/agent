@@ -80,7 +80,7 @@ class ResumeParser {
         ? structuredData.skills
         : contactData.fallbackSkills,
       certifications: structuredData.certifications || [],
-      rawText: rawText.substring(0, 8000)
+      rawText
     };
 
     return merged;
@@ -161,10 +161,10 @@ class ResumeParser {
       if (eduLines.length > 0) {
         fallbackEducation.push({
           institution: eduLines[0] || 'Engineering Institute',
-          degree: eduLines[1] || 'Bachelor of Technology',
-          fieldOfStudy: 'Information Technology / Computer Science',
-          endDate: '2028 (Expected)',
-          gradeOrCgpa: text.match(/\b(?:CGPA|GPA)[:\s]+([0-9.]+(?:\/[0-9]+)?)/i)?.[1] || '8.85/10'
+          degree: eduLines[1] || '',
+          fieldOfStudy: '',
+          endDate: text.match(/(?:expected graduation|graduation year|class of)[:\s]+(20\d{2})/i)?.[1] || '',
+          gradeOrCgpa: text.match(/\b(?:CGPA|GPA)[:\s]+([0-9.]+(?:\/[0-9]+)?)/i)?.[1] || ''
         });
       }
     }
@@ -175,8 +175,8 @@ class ResumeParser {
     if (projMatch) {
       fallbackProjects.push({
         title: projMatch[1].trim(),
-        techStack: fallbackSkills.languages.slice(0, 3),
-        description: 'High-performance engineering project from candidate resume.'
+        techStack: [],
+        description: ''
       });
     }
 

@@ -162,7 +162,7 @@ class QueryNormalizer {
    */
   isSemanticMatch(jobTitle, targetQuery) {
     if (!jobTitle || !targetQuery) return false;
-    const titleLower = jobTitle.toLowerCase();
+    const titleLower = jobTitle.toLowerCase().replace(/\bengineering\b/g, 'engineer');
     const queryLower = targetQuery.toLowerCase();
 
     // 1. Exact or substring match
@@ -174,13 +174,11 @@ class QueryNormalizer {
 
     // 3. Check Taxonomy: If target is "Software Engineer" or "Developer", check all sub-roles
     for (const [category, subRoles] of Object.entries(this.roleTaxonomy)) {
-      const isTargetInCategory = queryLower.includes(category) || 
-                                 corrected.includes(category) ||
-                                 subRoles.some(r => queryLower.includes(r) || corrected.includes(r));
+      const isTargetInCategory = corrected === category;
 
       if (isTargetInCategory) {
         // Check if job title matches ANY sub-role in this category
-        const matchedSubRole = subRoles.some(subRole => titleLower.includes(subRole));
+        const matchedSubRole = subRoles.some(subRole => (' ' + titleLower.replace(/[^a-z0-9]+/g, ' ') + ' ').includes(' ' + subRole + ' '));
         if (matchedSubRole) {
           return true;
         }

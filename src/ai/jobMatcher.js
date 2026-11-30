@@ -1,96 +1,71 @@
 const { queryNormalizer } = require('./queryNormalizer');
 
-class JobMatcher {
-  /**
-   * Filter and rank real scraped jobs against candidate profile & resume skills
-   */
-  matchRolesFromPage(jobListings, preferences = {}, resumeSkills = {}) {
-    if (!jobListings || jobListings.length === 0) return [];
-
-    const isFresherTarget = (preferences.experienceLevel || '').toLowerCase().includes('fresher') ||
-                            (preferences.experienceLevel || '').includes('0-1');
-    const preferredRoles = (preferences.preferredRoles || ['Software Engineer', 'Developer']).map(r => r.toLowerCase());
-
-    // Extract all candidate skills from resume
-    const candidateSkills = [
-      ...(resumeSkills.languages || []),
-      ...(resumeSkills.frameworks || []),
-      ...(resumeSkills.databases || []),
-      ...(resumeSkills.tools || [])
-    ].map(s => s.toLowerCase().trim()).filter(Boolean);
-
-    const seniorKeywords = ['senior', 'sr.', 'lead', 'principal', 'staff', 'manager', 'director', 'vp', 'head of', 'architect', '5+ years', '8+ years', '10+ years'];
-    const fresherKeywords = ['fresher', 'graduate', 'entry', 'junior', 'jr.', 'associate', 'trainee', 'intern', 'early career', 'new grad', '0-1 years', '0-2 years', 'campus', '2028', '2027', '2026', 'recent graduate', 'college'];
-
-    const scoredJobs = jobListings.map(job => {
-      const titleLower = (job.title || '').toLowerCase();
-      const snippetLower = (job.snippet || '').toLowerCase();
-      const combinedText = `${titleLower} ${snippetLower}`;
-
-      let score = 35; // base score for being an open job at target company
-      const matchReasons = [];
-
-      // 1. Check senior exclusions
-      const isSenior = seniorKeywords.some(kw => combinedText.includes(kw));
-      if (isFresherTarget && isSenior) {
-        return {
-          ...job,
-          matchScore: 15,
-          isEligible: false,
-          isFresherFriendly: false,
-          matchedSkills: [],
-          reason: 'Excluded: Requires senior or leadership experience (not fresher-friendly).'
-        };
-      }
-
-      // 2. Check fresher keywords bonus
-      const hasFresherTag = fresherKeywords.some(kw => combinedText.includes(kw));
-      if (hasFresherTag) {
-        score += 30;
-        matchReasons.push('Explicitly tagged as Fresher / Entry-Level');
-      }
-
-      // 3. Check title match against candidate's preferred roles with semantic taxonomy & typo tolerance
-      const matchesPreferred = preferredRoles.some(pref => {
-        return queryNormalizer.isSemanticMatch(job.title, pref);
-      });
-
-      if (matchesPreferred) {
-        score += 25;
-        matchReasons.push('Matches target role or specialization (Frontend, Backend, SDE, Platform, etc.)');
-      }
-
-      // 4. Compare against candidate's actual resume skills
-      const matchedSkillsFound = [];
-      for (const skill of candidateSkills) {
-        if (skill.length >= 2 && combinedText.includes(skill)) {
-          matchedSkillsFound.push(skill);
-        }
-      }
-
-      if (matchedSkillsFound.length > 0) {
-        const skillBonus = Math.min(matchedSkillsFound.length * 6, 25);
-        score += skillBonus;
-        matchReasons.push(`Matches ${matchedSkillsFound.length} of your skills: [${matchedSkillsFound.slice(0, 4).join(', ')}]`);
-      }
-
-      // Cap at 98%
-      score = Math.min(score, 98);
-
-      return {
-        ...job,
-        matchScore: score,
-        isEligible: score >= 55,
-        isFresherFriendly: hasFresherTag || !isSenior,
-        matchedSkills: matchedSkillsFound,
-        reason: matchReasons.length > 0 ? matchReasons.join('. ') : 'Potential entry-level position matching general tech stack.'
-      };
-    });
-
-    // Sort descending by match score
-    return scoredJobs.sort((a, b) => b.matchScore - a.matchScore);
-  }
+function graduationYear(profile) {
+  const configured = profile.preferences?.graduationYear;
+  if (configured) return String(configured);
+  // Old profiles can contain a fabricated fallback endDate. Require evidence in source text.
+  const raw = profile.resume?.rawText || '';
+  const years = (profile.resume?.education || []).flatMap(e => String(e.endDate || '').match(/\b20\d{2}\b/g) || [])
+    .filter(y => raw.includes(y));
+  const stated = raw.match(/\b(?:class of|expected graduation(?: year)?|graduation year)[:\s]+(20\d{2})\b/i);
+  return stated?.[1] || ([...new Set(years)].length === 1 ? years[0] : '');
 }
 
-const jobMatcher = new JobMatcher();
-module.exports = { jobMatcher, JobMatcher };
+function regionMatches(location, target) {
+  const normalize = s => String(s || '').toLowerCase().replace(/\bbangalore\b/g, 'bengaluru')
+    .replace(/\bgurgaon\b/g, 'gurugram').replace(/[^\p{L}\d]+/gu, ' ').trim();
+  if (!target?.trim()) return true;
+  const loc = ' ' + normalize(location) + ' ';
+  const indiaCity = /\b(pune|bengaluru|mumbai|delhi|hyderabad|chennai|noida|gurugram|kolkata)\b/.test(loc);
+  return target.split(',').some(part => {
+    const name = normalize(part);
+    return name && (loc.includes(' ' + name + ' ') || (name === 'india' && indiaCity));
+  });
+}
+
+function cohortEvidence(job, year) {
+  if (!year) return '';
+  const text = [job.title, job.description || job.snippet].join('. ');
+  const term = '(?:(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?|spring|summer|autumn|fall|winter)(?:/(?:spring|summer|autumn|fall|winter))?\\s+)?';
+  const yearToken = term + '20\\d{2}\\b';
+  const years = yearToken + '(?:\\s*(?:[-–—/,]|and|or|to|through)\\s*' + yearToken + ')*';
+  const marker = /(?:class(?:es)?\s+of|batch(?:es)?(?: of)?|cohort(?: of)?|graduat(?:e[s]?|ing|ion)(?:\s+(?:class|year|date|window|batch|between|in|of|from|during|by|expected))*|year of passing)/i.source;
+  const before = new RegExp(marker + '[\\s:(-]*(' + years + ')', 'gi');
+  const after = new RegExp('(' + years + ')[\\s)-]+(?:batch(?:es)?|cohort|graduates?|graduating class|passouts?)\\b', 'gi');
+  for (const pattern of [before, after]) {
+    for (const match of text.matchAll(pattern)) {
+      const prefix = text.slice(Math.max(0, match.index - 22), match.index);
+      if (/\b(?:except|excluding|exclude|not eligible|not open to|not)\s*$/i.test(prefix) ||
+          /\b(?:ineligible|not eligible|excluded)\b/i.test(text.slice(match.index + match[0].length).split(/[.;\n]/)[0].slice(0, 30))) continue;
+      const list = match[1].match(/20\d{2}/g).map(Number);
+      if (list.includes(Number(year)) ||
+          (list.length === 2 && /[-–—]|\b(?:to|through|between)\b/i.test(match[0]) && list[0] < year && year < list[1])) return match[0];
+    }
+  }
+  return '';
+}
+
+function matchRolesFromPage(jobs, preferences = {}, skills = {}) {
+  const { graduationYear: year, targetRegion, preferredRoles = [] } = preferences;
+  const matches = [];
+  for (const job of jobs) {
+    if (!regionMatches(job.location, targetRegion)) continue;
+    const evidence = cohortEvidence(job, year);
+    if (year && !evidence) continue;
+    if ((year || /fresher/i.test(preferences.experienceLevel)) && /\b(senior|sr|lead|manager|staff|principal|director)\b/i.test(job.title)) continue;
+    const internship = /\bintern(?:ship)?\b/i;
+    const roleMatch = preferredRoles.some(role => {
+      if (internship.test(role) && !internship.test(job.title)) return false;
+      const core = role.replace(internship, '').trim();
+      return !core || queryNormalizer.isSemanticMatch(job.title, core);
+    });
+    if (!roleMatch) continue;
+    const words = new Set((job.title + ' ' + (job.description || job.snippet || '')).toLowerCase().match(/[\w+#.]+/g));
+    const matchedSkills = [...new Set(Object.values(skills).flat().filter(s => typeof s === 'string' && words.has(s.toLowerCase())))];
+    const reasons = [job.location, evidence, matchedSkills.join(', ')].filter(Boolean);
+    matches.push({ ...job, matchedSkills, matchScore: Math.min(98, 60 + (evidence ? 20 : 0) + matchedSkills.length * 3),
+      isEligible: true, isFresherFriendly: Boolean(evidence || /intern|graduate|entry|junior|trainee/i.test(job.title)), reason: reasons.join(' · ') });
+  }
+  return matches.sort((a,b) => b.matchScore - a.matchScore);
+}
+module.exports = { jobMatcher: { matchRolesFromPage }, graduationYear, cohortEvidence, regionMatches };

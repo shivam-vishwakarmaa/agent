@@ -13,12 +13,13 @@ const { apiPool } = require('./config/apiPool');
 const { sessionStore } = require('./state/sessionStore');
 const { resumeParser } = require('./parsers/resumeParser');
 const { applicationOrchestrator } = require('./automation/applicationOrchestrator');
-const { jobMatcher } = require('./ai/jobMatcher');
-const { jobFinder } = require('./ai/jobFinder');
+const { jobMatcher, graduationYear } = require('./ai/jobMatcher');
+const { discoverOpenings } = require('./ai/jobFinder');
 const { queryNormalizer } = require('./ai/queryNormalizer');
 const { browserController } = require('./automation/browser');
 
 const app = express();
+let scanningPortal = false;
 const PORT = process.env.PORT || 3000;
 
 app.use(cors());
@@ -43,7 +44,18 @@ app.get('/api/profile', (req, res) => {
 });
 
 app.post('/api/profile', (req, res) => {
-  const updated = sessionStore.saveProfile(req.body);
+  const year = req.body.preferences?.graduationYear;
+  if (year && !/^20\d{2}$/.test(String(year))) return res.status(400).json({ error: 'Enter a four-digit graduation year.' });
+  const profile = sessionStore.getProfile();
+  const updates = { ...req.body };
+  for (const key of ['personal', 'preferences', 'credentials']) {
+    if (updates[key]) updates[key] = { ...profile[key], ...updates[key] };
+  }
+  if (updates.personal?.fullName && updates.personal.fullName !== profile.personal?.fullName) {
+    const [first, ...last] = updates.personal.fullName.trim().split(/\s+/);
+    Object.assign(updates.personal, { firstName: first, lastName: last.join(' ') });
+  }
+  const updated = sessionStore.saveProfile(updates);
   res.json({ success: true, profile: updated });
 });
 
@@ -158,15 +170,17 @@ app.get('/api/session/active', (req, res) => {
 });
 
 app.post('/api/apply/start', async (req, res) => {
-  const { jobUrl, companyName, jobTitle, mode } = req.body;
+  const { jobUrl, companyName, jobTitle, mode, jobDescription } = req.body;
   if (!jobUrl) return res.status(400).json({ error: 'Job URL is required' });
 
+  if (scanningPortal || applicationOrchestrator.running) return res.status(409).json({ error: 'An application is already running.' });
+  if (mode && !['review','auto','autopilot'].includes(mode)) return res.status(400).json({ error: 'Unknown mode.' });
   // Start execution in background so client gets instant response
   applicationOrchestrator.runApplication(
     jobUrl,
     companyName || '',
     jobTitle || '',
-    mode || 'review'
+    mode || 'review', String(jobDescription || '').slice(0, 60000)
   ).catch(err => {
     console.error('[Server] Background application failed:', err.message);
   });
@@ -174,9 +188,36 @@ app.post('/api/apply/start', async (req, res) => {
   res.json({ success: true, message: 'Application process launched' });
 });
 
+app.get('/api/session/:id/resume', (req, res) => {
+  const session = sessionStore.getActiveSession();
+  if (req.params.id !== session?.id || !session?.tailoredResumeUrl || !/^job_\d+_[a-z0-9]+$/.test(req.params.id)) return res.sendStatus(404);
+  res.sendFile(path.join(uploadDir, 'tailored', req.params.id + '.pdf'));
+});
+
 app.post('/api/session/approve', (req, res) => {
   const approved = applicationOrchestrator.approveSubmission();
   res.json({ success: approved, message: approved ? 'Approved for final submission' : 'No pending review found' });
+});
+
+app.post('/api/session/pause', (req, res) => {
+  const paused = applicationOrchestrator.pauseSession();
+  res.json({ success: paused, message: paused ? 'Application session paused' : 'Session not actively running' });
+});
+
+app.post('/api/session/resume', (req, res) => {
+  const resumed = applicationOrchestrator.resumeSession();
+  res.json({ success: resumed, message: resumed ? 'Application session resumed' : 'Session is not paused' });
+});
+
+app.post('/api/session/cancel', async (req, res) => {
+  const cancelled = await applicationOrchestrator.cancelSession();
+  res.json({ success: cancelled, message: 'Application session cancelled and stopped' });
+});
+
+app.post('/api/session/reset-browser', async (req, res) => {
+  await browserController.clearSessionCookies();
+  await browserController.resetBrowser();
+  res.json({ success: true, message: 'Browser session cookies and storage reset successfully' });
 });
 
 app.post('/api/session/resume-auth', (req, res) => {
@@ -213,6 +254,71 @@ app.post('/api/credentials', (req, res) => {
   res.json({ success: true, credentials: updated });
 });
 
+// ==================== Screenshot Proof & Storage Endpoints ====================
+
+app.get('/api/screenshots', (req, res) => {
+  const screenshotsDir = path.join(__dirname, '../screenshots');
+  const session = sessionStore.getActiveSession();
+  const sessionSnapshots = session?.snapshots || [];
+
+  try {
+    if (!fs.existsSync(screenshotsDir)) {
+      return res.json({ screenshots: [], totalCount: 0 });
+    }
+
+    const files = fs.readdirSync(screenshotsDir)
+      .filter(f => f.endsWith('.png') || f.endsWith('.jpg') || f.endsWith('.jpeg'));
+
+    // Map each file with rich metadata (matching session snapshot if available)
+    const list = files.map(file => {
+      const filePath = path.join(screenshotsDir, file);
+      const stat = fs.statSync(filePath);
+      const matched = sessionSnapshots.find(s => s.filename === file);
+
+      let defaultTitle = 'Step Snapshot';
+      if (file.startsWith('step_')) defaultTitle = `Step ${file.split('_')[1] || 1} Proof`;
+      else if (file.includes('auth')) defaultTitle = 'Account Authentication';
+      else if (file.includes('submission')) defaultTitle = 'Submission Confirmation';
+      else if (file.includes('review')) defaultTitle = 'Application Review';
+
+      return {
+        filename: file,
+        url: `/screenshots/${file}`,
+        title: matched?.title || defaultTitle,
+        action: matched?.action || 'Automated execution preview captured by agent',
+        category: matched?.category || 'SNAPSHOT',
+        step: matched?.step || null,
+        fieldsCount: matched?.fieldsCount || 0,
+        sizeBytes: stat.size,
+        timestamp: matched?.timestamp || new Date(stat.mtimeMs).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+        createdAt: stat.mtimeMs
+      };
+    });
+
+    // Sort newest first
+    list.sort((a, b) => b.createdAt - a.createdAt);
+    res.json({ screenshots: list, totalCount: list.length });
+  } catch (err) {
+    console.error('[Server] Error reading screenshots:', err);
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.post('/api/screenshots/purge', (req, res) => {
+  try {
+    const deletedCount = browserController.purgeScreenshots();
+    sessionStore.purgeSessionSnapshots();
+    res.json({
+      success: true,
+      deletedCount,
+      message: `Cleared ${deletedCount} proof screenshot(s) from storage.`
+    });
+  } catch (err) {
+    console.error('[Server] Error purging screenshots:', err);
+    res.status(500).json({ error: err.message });
+  }
+});
+
 // ==================== Autonomous Role Discovery Endpoints ====================
 
 /**
@@ -223,21 +329,19 @@ app.post('/api/jobs/discover', async (req, res) => {
   const profile = sessionStore.getProfile();
   const rawRole = targetRole || profile.preferences?.preferredRoles?.[0] || 'Software Engineer';
   const roleMeta = queryNormalizer.normalizeQuery(rawRole);
-  const loc = location || profile.personal?.currentCity || 'India';
-  const skills = [
-    ...(profile.resume?.skills?.languages || []),
-    ...(profile.resume?.skills?.tools || [])
-  ];
-
+  const prefs = { ...profile.preferences, targetRegion: location?.trim() || profile.preferences?.targetRegion || '',
+    graduationYear: graduationYear(profile), preferredRoles: [roleMeta.corrected] };
   try {
-    const companies = await jobFinder.discoverHiringPortals(roleMeta.corrected, loc, skills);
+    const { postings, sources, failedSources } = await discoverOpenings();
+    const jobs = jobMatcher.matchRolesFromPage(postings, prefs, profile.resume?.skills);
+
     res.json({
       success: true,
       queryUsed: roleMeta.corrected,
       hasTypoCorrection: roleMeta.hasCorrection,
       originalQuery: roleMeta.original,
       expandedRoles: queryNormalizer.getExpandedRoles(roleMeta.corrected),
-      companies
+      jobs, sources, failedSources, graduationYear: prefs.graduationYear, region: prefs.targetRegion
     });
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -250,6 +354,8 @@ app.post('/api/jobs/discover', async (req, res) => {
 app.post('/api/jobs/search-roles', async (req, res) => {
   const { careersUrl, rolePreference } = req.body;
   if (!careersUrl) return res.status(400).json({ error: 'Careers URL is required' });
+  if (scanningPortal || applicationOrchestrator.running) return res.status(409).json({ error: 'The browser is busy with another application or scan.' });
+  scanningPortal = true;
 
   try {
     const profile = sessionStore.getProfile();
@@ -262,7 +368,7 @@ app.post('/api/jobs/search-roles', async (req, res) => {
     // Real match scoring using candidate's actual resume skills & semantic role taxonomy
     const scoredJobs = jobMatcher.matchRolesFromPage(
       scrapedJobs,
-      { ...(profile.preferences || {}), preferredRoles: [queryMeta.corrected] },
+      { ...(profile.preferences || {}), graduationYear: graduationYear(profile), targetRegion: req.body.location?.trim() || profile.preferences?.targetRegion, preferredRoles: [queryMeta.corrected] },
       profile.resume?.skills || {}
     );
 
@@ -278,7 +384,7 @@ app.post('/api/jobs/search-roles', async (req, res) => {
   } catch (err) {
     console.error('[Server] Job scan error:', err);
     res.status(500).json({ error: err.message });
-  }
+  } finally { scanningPortal = false; }
 });
 
 // Start Server

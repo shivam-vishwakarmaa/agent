@@ -4,6 +4,7 @@
   "description": "",
   "main": "src/server.js",
   "scripts": {
+    "test": "node --test test/application.test.js",
     "start": "node --watch-path=src src/server.js",
     "dev": "node --watch-path=src src/server.js"
   },

@@ -1,84 +1,29 @@
-# NexusApply AI 🚀
-### Autonomous Job Search & Auto-Application Agent with Multi-API Key Failover
+# NexusApply AI
 
-NexusApply AI is an intelligent, token-minimized job application assistant engineered to solve the most painful limitations of existing job bots:
-- **Zero API Downtime (Multi-Key Pool)**: Rotates across multiple free Google Gemini API keys with automatic failover upon HTTP 429 rate limits.
-- **Persistent Decoupled Context**: Session context, candidate knowledge base, and answer history live in an independent local state store so no progress or context is ever lost during key rotation or multi-step forms.
-- **Multilingual & Complex Form Handling (e.g. Rakuten, Workday)**: Auto-translates foreign-language questionnaires (such as Japanese 志望動機 / 職歴) and generates culturally nuanced, strictly grounded responses.
-- **Anti-Hallucination Grounding**: Form answers are strictly anchored to facts extracted from your uploaded resume and preset preferences.
-- **Dual Execution Modes**:
-  - 🛡️ **Review & Verify Mode (Default)**: Fills everything, navigates to the final submission screen, and presents a complete verification report with filled answers and a live screenshot for one-click manual approval.
-  - ⚡ **Full Auto-Pilot Mode**: Hands-off end-to-end execution that completes and submits applications automatically.
-- **Token Minification**: Strips heavy HTML/CSS down to raw interactive inputs (~500 tokens per form step instead of 50,000+ tokens).
-- **Stealth Browser Automation**: Playwright-powered Chromium instance with human-like interactions, native resume file uploading, and dynamic React/Vue/Workday combobox dropdown support.
+NexusApply runs a local dashboard for finding vacancies and filling applications. Use Node.js 22.13+ or 24 LTS, run `npm ci`, then `npx playwright install chromium` and `npm start`. Open [the dashboard](http://localhost:3000). On Windows the browser can use installed Microsoft Edge if the Playwright Chromium binary is missing.
 
----
+## From profile to application
 
-## 🛠️ Tech Stack & Architecture
+1. Upload a text-based PDF and check the extracted contact details in **Profile & Fallbacks**. Save your preferred role, target region and graduation year. An explicit year takes precedence over a year inferred from résumé education.
+2. Open **Job Discovery**. The dashboard searches on startup and when you choose **Find matching jobs**. The server reads configured public Greenhouse boards in parallel, then filters published postings by employer location, role and explicit cohort language. For example, Bengaluru and Bangalore match. A graduation window that includes 2028 qualifies. A 2028 internship start date alone does not establish eligibility. Empty results and unavailable boards are shown separately. You can also scan a specific career portal. That scanner only sees the listings and text the page exposes.
+3. Select a result to populate the application console with its company, URL, title and description. For a direct posting, the agent tries to extract the description from the page. You can paste it under **Job description for résumé tailoring**, especially for form-only URLs.
+4. Launch **Review & Verify** or **Auto**. The agent makes a per-application PDF from the active résumé text, emphasizing matching skills and source achievements. It preserves the source PDF on disk. When no description is available it logs that it is using the original. Open the tailored PDF from the review card.
+5. The browser fills supported controls, re-reads their values, and advances through Next and Review pages. If required information is missing or the portal stays on the same step, complete the field in the browser and choose **Recheck this step**. The default review mode also asks for approval before final submission. Auto mode submits when the recognized form is ready. A recognized visible employer receipt marks the application completed. Otherwise, check the portal before retrying an unconfirmed submission.
 
-- **Runtime**: Node.js (v18+)
-- **Browser Engine**: Playwright (Chromium with stealth overrides)
-- **AI Engine**: Google Gemini API via Multi-API Key Pool (`@google/genai`)
-- **Document Parsing**: `pdf-parse` (high-accuracy text & structure extraction)
-- **Server**: Express.js REST API & static dashboard controller
-- **UI Dashboard**: Modern Glassmorphic Web Dashboard (Vanilla CSS & Vanilla JS, no build step required)
+## Architecture
 
----
+| Component | Responsibility |
+| --- | --- |
+| Dashboard and Express API (`src/public`, `src/server.js`) | Save profiles, search for roles, start one application at a time, and poll its status. |
+| Profile and résumé parser (`src/state/sessionStore.js`, `src/parsers/resumeParser.js`) | Extract PDF text, store candidate preferences, track uploaded PDFs and the active résumé, and persist application events. Gemini can help structure uploaded text when configured. |
+| Discovery and matching (`src/ai/jobFinder.js`, `jobMatcher.js`, `queryNormalizer.js`) | Fetch published board listings, normalize the role query, enforce location and cohort filters, and rank surviving roles by matching skills. Scores are ranking heuristics. |
+| Résumé tailoring (`src/parsers/tailoredResume.js`) | Read the original PDF, select relevant text using the job description, and render a separate PDF in an isolated browser context. A complex original layout is converted to text. |
+| Application runner (`src/automation/applicationOrchestrator.js`, `browser.js`) | Navigate the employer site, handle multi-step forms, pause for missing answers or authentication, and record the final outcome. |
+| Field extraction and answers (`src/parsers/domMinifier.js`, `src/automation/formFiller.js`, `src/ai/screenerQnA.js`) | Map visible controls to profile facts. For certain narrative questions Gemini can select a verbatim résumé excerpt. Unknown required answers go to the candidate. |
+| Local storage | Profiles, résumés and sessions live under `data/`. Step images live under `screenshots/`. Candidate information goes to the employer during form filling and to Gemini for configured AI features. |
 
-## 📦 Quick Start
+## Configuration and verification
 
-### 1. Clone & Install Dependencies
-```bash
-git clone https://github.com/shivam-vishwakarmaa/agent.git
-cd agent
-npm install
-npx playwright install chromium
-```
+Set `JOB_BOARDS` in `.env` to a comma-separated list of Greenhouse board tokens. The defaults cover Razorpay, Stripe, Databricks and Cloudflare. The manual portal scanner uses Playwright. Keep `HEADLESS=false` for interactive handoffs. `GEMINI_API_KEYS` is optional for board search, PDF tailoring and standard field filling.
 
-### 2. Configure Environment (Optional)
-Copy `.env.example` to `.env`:
-```bash
-cp .env.example .env
-```
-You can configure your free Google Gemini API keys in `.env` (comma-separated):
-```env
-GEMINI_API_KEYS=AIzaSyA123...,AIzaSyB456...
-PORT=3000
-HEADLESS=false
-```
-*(Note: You can also add or manage API keys directly from the Web Dashboard UI at any time!)*
-
-### 3. Launch the Agent Dashboard
-```bash
-npm start
-```
-Open your browser and navigate to:
-```
-http://localhost:3000
-```
-
----
-
-## 📋 How to Use
-
-1. **Upload Resume**:
-   - Go to the **Resume & Knowledge** tab and drag & drop your resume PDF.
-   - The agent automatically parses your education, skills, projects, and contact info into a structured knowledge base.
-2. **Review Personal Fallbacks**:
-   - In the **Profile & Fallbacks** tab, verify or set your Date of Birth, Notice Period (e.g. Immediate), Work Authorization, and Experience Level (e.g. "Fresher").
-3. **Add Gemini Keys**:
-   - In the **API Key Failover Pool** tab, paste 1 or more free Gemini API keys from [Google AI Studio](https://aistudio.google.com/app/apikey).
-4. **Run Application**:
-   - In the **Target Application** console, paste any company job posting URL (e.g., Rakuten, Greenhouse, Lever, Workday).
-   - Select your mode:
-     - **Review & Verify**: Inspect all filled answers & screenshot on the final step before approving submission.
-     - **Full Auto-Pilot**: Direct submission.
-   - Click **Launch Application Agent** and watch the live execution in real time!
-5. **Discover Fresher Roles**:
-   - Use the **Fresher Role Matcher** tab to paste a company's general career portal URL and discover ranked entry-level/fresher roles.
-
----
-
-## 🔒 Privacy & Local Storage
-- Resumes and session logs are saved locally in the `data/` directory.
-- No resume data or API credentials are sent to third parties other than the Google Gemini API endpoints for question answering.
+Run `npm test` for eligibility, discovery and a browser-based application fixture with a synthetic résumé. The fixture intercepts the employer URL locally and exercises upload, missing information, review and confirmation.

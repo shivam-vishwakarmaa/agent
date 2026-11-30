@@ -131,7 +131,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    const email = authEmailInput ? authEmailInput.value.trim() : 'shivamvishwa844@gmail.com';
+    const email = authEmailInput ? authEmailInput.value.trim() : '';
     const password = authPasswordInput.value;
     const rememberPassword = authRememberPassword ? authRememberPassword.checked : true;
 
@@ -306,7 +306,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const res = await fetch('/api/apply/start', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ jobUrl, companyName, jobTitle, mode })
+        body: JSON.stringify({ jobUrl, companyName, jobTitle, mode, jobDescription: document.getElementById('jobDescription').value.trim() })
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Failed to start agent');
@@ -335,7 +335,7 @@ document.addEventListener('DOMContentLoaded', () => {
           timestamp: new Date().toLocaleTimeString(),
           type: 'success',
           actionTag: 'SUCCESS',
-          message: 'User approved! Final submission in progress...'
+          message: 'Continuing from review.'
         });
         reviewContainer.classList.add('hidden');
       } else {
@@ -413,7 +413,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    if (!isRunning) {
+    startApplyBtn.disabled = isRunning || isPaused || isWaiting;
+    if (!startApplyBtn.disabled) {
       startApplyBtn.disabled = false;
       startApplyBtn.innerHTML = '<span class="action-arrow">→</span>';
       if (radarPulseEffect) radarPulseEffect.classList.remove('active');
@@ -471,6 +472,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // 6. Handle Review Mode Pause
     if (session.status === 'WAITING_FOR_REVIEW') {
       reviewContainer.classList.remove('hidden');
+      const resumeLink = document.getElementById('tailoredResumeLink');
+      resumeLink.hidden = !session.tailoredResumeUrl;
+      if (session.tailoredResumeUrl) resumeLink.href = session.tailoredResumeUrl;
+      approveSubmitBtn.disabled = false;
+      approveSubmitBtn.textContent = session.reviewData?.canAutoSubmit ? 'Approve & submit' : 'Recheck this step';
       renderReviewFields(session.fieldsFilled || []);
 
       const latestScreenshot = session.screenshots?.slice(-1)[0];
@@ -704,11 +710,12 @@ document.addEventListener('DOMContentLoaded', () => {
       btnDiscoverIndiaCompanies.innerHTML = '<span>⚡ Scanning Portals...</span>';
     }
     if (discoveredCompaniesGrid) {
-      discoveredCompaniesGrid.innerHTML = '<div class="empty-state">Scanning active tech hiring portals in India...</div>';
+      discoveredCompaniesGrid.innerHTML = '<div class="empty-state">Checking current employer postings...</div>';
     }
 
-    const targetRole = (radarRoleQuery && radarRoleQuery.value.trim()) || 'Software Engineer';
-    const location = (radarLocationQuery && radarLocationQuery.value.trim()) || 'India';
+    rolesResults.replaceChildren();
+    const targetRole = (radarRoleQuery && radarRoleQuery.value.trim()) || '';
+    const location = (radarLocationQuery && radarLocationQuery.value.trim()) || '';
 
     try {
       const res = await fetch('/api/jobs/discover', {
@@ -717,7 +724,9 @@ document.addEventListener('DOMContentLoaded', () => {
         body: JSON.stringify({ targetRole, location })
       });
       const data = await res.json();
-      renderDiscoveredCompanies(data.companies || [], data);
+      if (!res.ok) throw new Error(data.error || 'Job search failed');
+      discoveredCompaniesGrid.textContent = `${data.jobs.length} matches for ${data.queryUsed}${data.region ? ' in ' + data.region : ''}${data.graduationYear ? ' · Class of ' + data.graduationYear : ''}. Boards checked: ${data.sources.join(', ')}.${data.failedSources.length ? ' Unavailable: ' + data.failedSources.join(', ') : ''}`;
+      renderMatchedRoles(data.jobs, data);
     } catch (err) {
       if (discoveredCompaniesGrid) {
         discoveredCompaniesGrid.innerHTML = `<div class="empty-state" style="color:var(--rose)">Error: ${escapeHtml(err.message)}</div>`;
@@ -725,70 +734,9 @@ document.addEventListener('DOMContentLoaded', () => {
     } finally {
       if (btnDiscoverIndiaCompanies) {
         btnDiscoverIndiaCompanies.disabled = false;
-        btnDiscoverIndiaCompanies.innerHTML = '<span>⚡ Auto-Scan Hiring Companies</span>';
+        btnDiscoverIndiaCompanies.innerHTML = '<span>⚡ Find matching jobs</span>';
       }
     }
-  }
-
-  function renderDiscoveredCompanies(companies, meta = {}) {
-    if (companies.length === 0) {
-      discoveredCompaniesGrid.innerHTML = '<div class="empty-state">No portals returned. Try adjusting role keywords.</div>';
-      return;
-    }
-
-    const typoBanner = meta.hasTypoCorrection ? `
-      <div style="grid-column: 1 / -1; margin-bottom: 0.5rem; padding: 0.8rem 1.2rem; background: rgba(139, 92, 246, 0.15); border: 1px solid var(--primary); border-radius: 8px; font-size: 0.85rem; color: #e2e8f0;">
-        ✨ <strong>Spelling Auto-Corrected:</strong> "<em>${escapeHtml(meta.originalQuery)}</em>" ➔ <strong>"${escapeHtml(meta.queryUsed)}"</strong>
-        <span style="display:block; font-size:0.78rem; color:var(--text-secondary); margin-top:0.2rem;">
-          Includes expanded roles: Frontend, Backend, Full Stack, SDE 1, Platform & Trainee positions.
-        </span>
-      </div>
-    ` : '';
-
-    discoveredCompaniesGrid.innerHTML = typoBanner + companies.map(c => `
-      <div class="company-radar-card">
-        <div>
-          <div class="radar-card-header">
-            <h4 class="radar-company-name">${escapeHtml(c.company)}</h4>
-            <span class="badge badge-success">${escapeHtml(c.hiringStatus || 'Actively Hiring')}</span>
-          </div>
-          <div class="radar-role-title">💼 ${escapeHtml(c.typicalFresherRole || 'Software Engineer')}</div>
-          <div class="radar-meta">
-            📍 ${escapeHtml(c.locations || 'India')}<br>
-            🎓 ${escapeHtml(c.experienceRequired || 'Fresher / Entry-Level')}
-          </div>
-          <div class="tags-container" style="margin-bottom:0.8rem;">
-            ${(c.tags || []).map(t => `<span class="skill-tag">${escapeHtml(t)}</span>`).join('')}
-          </div>
-        </div>
-        <div class="radar-actions">
-          <button class="btn btn-secondary btn-crawl-portal" data-url="${escapeHtml(c.careersUrl)}" data-company="${escapeHtml(c.company)}">
-            🔍 Crawl Open Jobs
-          </button>
-          <button class="btn btn-primary btn-auto-apply" data-url="${escapeHtml(c.careersUrl)}" data-company="${escapeHtml(c.company)}" data-role="${escapeHtml(c.typicalFresherRole)}">
-            ⚡ Apply with Agent
-          </button>
-        </div>
-      </div>
-    `).join('');
-
-    // Attach actions
-    discoveredCompaniesGrid.querySelectorAll('.btn-crawl-portal').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const url = btn.getAttribute('data-url');
-        matcherCareersUrl.value = url;
-        crawlPortal(url, radarRoleQuery.value.trim());
-      });
-    });
-
-    discoveredCompaniesGrid.querySelectorAll('.btn-auto-apply').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.getElementById('targetJobUrl').value = btn.getAttribute('data-url');
-        document.getElementById('targetCompanyName').value = btn.getAttribute('data-company');
-        document.getElementById('targetJobTitle').value = btn.getAttribute('data-role');
-        document.querySelector('[data-tab="tab-apply"]').click();
-      });
-    });
   }
 
   // Specific portal DOM crawler
@@ -810,7 +758,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const res = await fetch('/api/jobs/search-roles', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ careersUrl, rolePreference })
+        body: JSON.stringify({ careersUrl, rolePreference, location: radarLocationQuery.value })
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Failed to scan roles');
@@ -826,7 +774,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function renderMatchedRoles(jobs, meta = {}) {
     if (jobs.length === 0) {
-      rolesResults.innerHTML = '<div class="empty-state">No matching roles found on this portal. Try a different role query or company portal.</div>';
+      rolesResults.innerHTML = '<div class="empty-state">No postings with enough evidence to match these filters.</div>';
       return;
     }
 
@@ -860,7 +808,7 @@ document.addEventListener('DOMContentLoaded', () => {
       card.innerHTML = `
         <div>
           <div class="role-header">
-            <h4 class="role-title">${escapeHtml(job.title)}</h4>
+            <h4 class="role-title">${escapeHtml(job.title)}${job.company ? ' · ' + escapeHtml(job.company) : ''}</h4>
             <span class="match-score" style="color:${scoreColor}; border-color:${scoreColor}40;">${job.matchScore}% Match</span>
           </div>
           <div class="role-location">📍 ${escapeHtml(job.location || 'Location Not Specified')} • ${job.isFresherFriendly ? '🌱 Fresher Friendly' : '⚡ Experience Required'}</div>
@@ -877,6 +825,8 @@ document.addEventListener('DOMContentLoaded', () => {
       card.querySelector('.btn-apply-direct').addEventListener('click', () => {
         document.getElementById('targetJobUrl').value = job.url || matcherCareersUrl.value.trim();
         document.getElementById('targetJobTitle').value = job.title;
+        document.getElementById('targetCompanyName').value = job.company || '';
+        document.getElementById('jobDescription').value = job.description || '';
         document.querySelector('[data-tab="tab-apply"]').click();
       });
 
@@ -1113,9 +1063,13 @@ document.addEventListener('DOMContentLoaded', () => {
       if (document.getElementById('remotePreference')) document.getElementById('remotePreference').value = prefs.remotePreference || 'Flexible';
       if (document.getElementById('preferredRoles')) document.getElementById('preferredRoles').value = (prefs.preferredRoles || []).join(', ');
 
+      document.getElementById('graduationYear').value = prefs.graduationYear || '';
+      document.getElementById('targetRegion').value = prefs.targetRegion || '';
+      radarLocationQuery.value = prefs.targetRegion || '';
+      radarRoleQuery.value = prefs.preferredRoles?.[0] || '';
       const creds = profile.credentials || {};
       if (document.getElementById('credAccountEmail')) {
-        document.getElementById('credAccountEmail').value = creds.accountEmail || p.email || 'shivamvishwa844@gmail.com';
+        document.getElementById('credAccountEmail').value = creds.accountEmail || p.email || '';
       }
       if (document.getElementById('credDefaultPassword')) {
         document.getElementById('credDefaultPassword').value = creds.defaultPassword || '';
@@ -1153,11 +1107,13 @@ document.addEventListener('DOMContentLoaded', () => {
         portfolioUrl: document.getElementById('portfolioUrl').value.trim()
       },
       credentials: {
-        accountEmail: (document.getElementById('credAccountEmail') ? document.getElementById('credAccountEmail').value.trim() : '') || 'shivamvishwa844@gmail.com',
+        accountEmail: (document.getElementById('credAccountEmail') ? document.getElementById('credAccountEmail').value.trim() : '') || '',
         defaultPassword: document.getElementById('credDefaultPassword') ? document.getElementById('credDefaultPassword').value : '',
         savePasswords: true
       },
       preferences: {
+        graduationYear: document.getElementById('graduationYear').value,
+        targetRegion: document.getElementById('targetRegion').value.trim(),
         experienceLevel: document.getElementById('experienceLevel').value,
         noticePeriodDays: parseInt(document.getElementById('noticePeriodDays').value, 10),
         requiresSponsorship: document.getElementById('requiresSponsorship').value === 'true',
@@ -1174,9 +1130,11 @@ document.addEventListener('DOMContentLoaded', () => {
         body: JSON.stringify(updated)
       });
       const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Profile update failed');
       if (data.success) {
-        alert('Profile & Fallback questions saved successfully!');
-        loadProfile();
+        await loadProfile();
+        await discoverCompanies();
+        alert('Profile saved and job matches refreshed.');
       }
     } catch (err) {
       alert('Error saving profile: ' + err.message);
@@ -1471,10 +1429,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ==================== Initialize Application on Load ====================
-  loadProfile();
+  loadProfile().then(discoverCompanies);
   loadResumes();
   loadApiKeys();
   loadScreenshots();
   startSessionPolling();
-  discoverCompanies();
+  document.getElementById('targetJobUrl').addEventListener('input', () => { document.getElementById('jobDescription').value = ''; });
 });

@@ -35,12 +35,15 @@ class BrowserController {
    */
   normalizeUrl(rawUrl) {
     if (!rawUrl) return '';
-    let url = rawUrl.trim();
+    let trimmed = rawUrl.trim();
+    // Extract first valid http/https URL if prompt text was pasted along with URL
+    const urlMatch = trimmed.match(/(https?:\/\/[^\s"'<>]+)/i);
+    let url = urlMatch ? urlMatch[1] : trimmed;
     if (!/^https?:\/\//i.test(url)) {
       url = 'https://' + url;
     }
-    // Remove accidental trailing brackets, semicolons or spaces
-    url = url.replace(/[\s\)\],;>]+$/, '');
+    // Remove accidental trailing brackets, semicolons, quotes or punctuation
+    url = url.replace(/[\s\)\],;>"']+$/, '');
     return url;
   }
 
@@ -53,18 +56,22 @@ class BrowserController {
     }
 
     console.log(`[Browser] Launching browser (headless: ${this.isHeadless})...`);
+    const edge = process.platform === 'win32' && path.join(process.env['ProgramFiles(x86)'] || 'C:/Program Files (x86)', 'Microsoft/Edge/Application/msedge.exe');
+    const executablePath = edge && !fs.existsSync(chromium.executablePath()) && fs.existsSync(edge) ? edge : undefined;
     const launchArgs = [
       '--disable-blink-features=AutomationControlled',
       '--no-sandbox',
       '--disable-setuid-sandbox',
       '--disable-infobars',
       '--disable-http2',
+      '--disable-dev-shm-usage',
+      '--disable-features=IsolateOrigins,site-per-process',
       '--window-size=1440,900'
     ];
 
     try {
       this.context = await chromium.launchPersistentContext(this.userDataDir, {
-        headless: this.isHeadless,
+        headless: this.isHeadless, executablePath,
         viewport: { width: 1440, height: 900 },
         userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36',
         args: launchArgs
@@ -73,7 +80,7 @@ class BrowserController {
       if (err.message.includes('ProcessSingleton') || err.message.includes('lock') || err.message.includes('Lock file')) {
         console.warn('[Browser] Profile directory locked by another process. Launching clean isolated session...');
         this.browser = await chromium.launch({
-          headless: this.isHeadless,
+          headless: this.isHeadless, executablePath,
           args: launchArgs
         });
         this.context = await this.browser.newContext({
@@ -88,7 +95,20 @@ class BrowserController {
     // Stealth script injection to hide automation signatures
     await this.context.addInitScript(() => {
       Object.defineProperty(navigator, 'webdriver', { get: () => undefined });
+      Object.defineProperty(navigator, 'plugins', { get: () => [1, 2, 3, 4, 5] });
+      Object.defineProperty(navigator, 'languages', { get: () => ['en-US', 'en'] });
       window.chrome = { runtime: {} };
+    });
+
+    // Automatically track and attach to new tabs / popups
+    this.context.on('page', async (newPage) => {
+      console.log(`[Browser] New popup tab opened: ${newPage.url()}`);
+      this.page = newPage;
+      newPage.setDefaultTimeout(30000);
+      newPage.setDefaultNavigationTimeout(45000);
+      try {
+        await newPage.waitForLoadState('domcontentloaded');
+      } catch (e) {}
     });
 
     const pages = this.context.pages();
@@ -112,7 +132,7 @@ class BrowserController {
     try {
       await this.page.goto(url, { waitUntil: 'domcontentloaded', timeout: 40000 });
       // Allow dynamic single page applications (React/Vue/Workday) to render
-      await this.page.waitForTimeout(3000);
+      await this.page.locator('body').waitFor({ state: 'attached' });
       return this.page;
     } catch (err) {
       console.error(`[Browser] Navigation error: ${err.message}`);
@@ -127,6 +147,52 @@ class BrowserController {
   }
 
   /**
+   * Clear persistent cookies and storage to reset stuck identity sessions
+   */
+  async clearSessionCookies() {
+    try {
+      if (this.context) {
+        await this.context.clearCookies().catch(() => {});
+      }
+      if (this.page && !this.page.isClosed()) {
+        await this.page.evaluate(() => {
+          try {
+            localStorage.clear();
+            sessionStorage.clear();
+          } catch (e) {}
+        }).catch(() => {});
+      }
+      console.log('[Browser] Cleared cookies and web storage.');
+      return true;
+    } catch (err) {
+      console.warn('[Browser] Error clearing session cookies:', err.message);
+      return false;
+    }
+  }
+
+  /**
+   * Complete reset of the browser instance and context
+   */
+  async resetBrowser() {
+    try {
+      if (this.page && !this.page.isClosed()) {
+        await this.page.close().catch(() => {});
+      }
+      if (this.context) {
+        await this.context.clearCookies().catch(() => {});
+        await this.context.close().catch(() => {});
+      }
+      if (this.browser) {
+        await this.browser.close().catch(() => {});
+      }
+    } catch (e) {}
+    this.page = null;
+    this.context = null;
+    this.browser = null;
+    console.log('[Browser] Browser instance and context reset.');
+  }
+
+  /**
    * Detect if CAPTCHA or Cloudflare protection is active
    */
   async checkForCaptcha() {
@@ -134,7 +200,7 @@ class BrowserController {
     return await this.page.evaluate(() => {
       const hasCloudflare = document.title.includes('Just a moment...') || 
                             document.querySelector('#challenge-stage') !== null ||
-                            document.body.innerText.includes('Verify you are human');
+                            Boolean(document.body && document.body.innerText.includes('Verify you are human'));
       const hasRecaptcha = document.querySelector('iframe[src*="recaptcha"], .g-recaptcha, iframe[src*="hcaptcha"]') !== null;
       return hasCloudflare || hasRecaptcha;
     });
@@ -206,7 +272,9 @@ class BrowserController {
         'terms of use', 'site map', 'accessibility', 'contact us', 'learn more',
         'apply now', 'view details', 'search jobs', 'read more', 'click here',
         'about us', 'about accenture', 'life at accenture', 'join us', 'view job',
-        'see more', 'back to search', 'job alerts'
+        'see more', 'back to search', 'job alerts', 'access application', 'access application form',
+        'sign in', 'log in', 'login', 'create account', 'register', 'sign in to apply',
+        'my applications', 'saved jobs', 'view profile', 'apply', 'view application status'
       ];
 
       const allLinks = Array.from(document.querySelectorAll('a[href]'));
@@ -227,6 +295,16 @@ class BrowserController {
           // Find specific heading or title element inside container
           const headingEl = container.querySelector('h1, h2, h3, h4, [class*="title" i], [class*="role" i], [class*="jobName" i], [data-qa*="title" i]');
           let rawTitle = headingEl ? headingEl.innerText : a.innerText;
+          if (!rawTitle || rawTitle.trim().length < 4) {
+            rawTitle = a.getAttribute('aria-label') || '';
+          }
+          if (!rawTitle || rawTitle.trim().length < 4) {
+            try {
+              const parsedUrl = new URL(href);
+              const urlTitle = parsedUrl.searchParams.get('title') || parsedUrl.searchParams.get('jobTitle');
+              if (urlTitle) rawTitle = decodeURIComponent(urlTitle.replace(/\+/g, ' '));
+            } catch(e) {}
+          }
           const cleanTitle = (rawTitle || '').replace(/\s+/g, ' ').trim();
 
           if (!cleanTitle || cleanTitle.length < 4 || cleanTitle.length > 130) continue;
@@ -241,7 +319,7 @@ class BrowserController {
           results.push({
             title: cleanTitle,
             url: href,
-            location: location || 'Location Specified on Portal',
+            location,
             snippet: container.innerText.substring(0, 350).replace(/\s+/g, ' ').trim()
           });
         }
@@ -262,7 +340,7 @@ class BrowserController {
             results.push({
               title: rawTitle,
               url: href,
-              location: card.querySelector('[class*="location" i]')?.innerText.trim() || 'India / Multi-Location',
+              location: card.querySelector('[class*="location" i]')?.innerText.trim() || '',
               snippet: card.innerText.substring(0, 350).replace(/\s+/g, ' ').trim()
             });
           }
@@ -294,7 +372,29 @@ class BrowserController {
     const filename = `${filenamePrefix}_${Date.now()}.png`;
     const filepath = path.join(this.screenshotsDir, filename);
     await this.page.screenshot({ path: filepath, fullPage: false });
-    return { filename, filepath };
+    const sizeBytes = fs.existsSync(filepath) ? fs.statSync(filepath).size : 0;
+    return { filename, filepath, sizeBytes };
+  }
+
+  /**
+   * Purge all captured screenshots from disk
+   */
+  purgeScreenshots() {
+    try {
+      if (!fs.existsSync(this.screenshotsDir)) return 0;
+      const files = fs.readdirSync(this.screenshotsDir);
+      let count = 0;
+      for (const file of files) {
+        if (file.endsWith('.png') || file.endsWith('.jpg') || file.endsWith('.jpeg')) {
+          fs.unlinkSync(path.join(this.screenshotsDir, file));
+          count++;
+        }
+      }
+      return count;
+    } catch (e) {
+      console.error('[BrowserController] Error purging screenshots:', e);
+      return 0;
+    }
   }
 
   /**

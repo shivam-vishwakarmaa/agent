@@ -114,6 +114,11 @@
               </div>
             </div>
 
+            <details class="override-details"><summary>Job description for résumé tailoring</summary>
+              <label for="jobDescription">Posting text (filled when you select a discovery result)</label>
+              <textarea id="jobDescription" rows="5" maxlength="60000" placeholder="Paste the description if the portal only shows an application form"></textarea>
+            </details>
+
             <!-- Capsule Toolbar (Bottom Controls) -->
             <div class="capsule-toolbar">
               <!-- Left Actions -->
@@ -273,7 +278,7 @@
               <div class="auth-form-row">
                 <div class="auth-form-field">
                   <label for="authEmailInput">Account Login Email</label>
-                  <input type="email" id="authEmailInput" class="form-control form-control-sm" value="shivamvishwa844@gmail.com" />
+                  <input type="email" id="authEmailInput" class="form-control form-control-sm" value="" />
                 </div>
                 <div class="auth-form-field">
                   <label for="authPasswordInput">Account Password <span class="text-muted">(Min 8 chars, 1 uppercase, 1 number)</span></label>
@@ -349,6 +354,7 @@
 
         <!-- Verification Modal / Review Card (Shows when WAITING_FOR_REVIEW) -->
         <div class="review-card glass-card hidden" id="reviewContainer">
+          <a id="tailoredResumeLink" target="_blank" rel="noopener" hidden>Preview the résumé for this job</a>
           <div class="review-header">
             <div>
               <span class="badge badge-warning">VERIFICATION REQUIRED</span>
@@ -415,13 +421,13 @@
     <section class="tab-panel" id="tab-matcher">
       <div class="panel-header">
         <h2>Autonomous Job Discovery Radar</h2>
-        <p>The agent discovers top IT and product companies actively recruiting 2028 freshers and junior software engineers in India. Click auto-scan to inspect hiring portals and auto-apply.</p>
+        <p>Search published employer openings using your target role, region and graduation year.</p>
       </div>
 
       <!-- Radar Discovery Controls -->
       <div class="card glass-card" style="margin-bottom: 2rem;">
         <div class="card-title">
-          <span class="icon">📡</span> Auto-Discover Active Hiring Portals
+          <span class="icon">📡</span> Search employer boards
         </div>
         <div class="form-row">
           <div class="form-group flex-2">
@@ -430,11 +436,11 @@
           </div>
           <div class="form-group flex-1">
             <label for="radarLocationQuery">Location</label>
-            <input type="text" id="radarLocationQuery" placeholder="India (Pune, Bengaluru, Remote)">
+            <input type="text" id="radarLocationQuery" placeholder="City or country, e.g. Bengaluru">
           </div>
           <div class="form-group flex-btn">
             <button type="button" class="btn btn-primary" id="btnDiscoverIndiaCompanies">
-              <span>⚡ Auto-Scan Hiring Companies</span>
+              <span>⚡ Find matching jobs</span>
             </button>
           </div>
         </div>
@@ -468,7 +474,7 @@
 
         <!-- Live Scraped Openings Result -->
         <div class="roles-results" id="rolesResults" style="margin-top: 1.5rem;">
-          <div class="empty-state">Click "Auto-Scan Hiring Companies" above or enter a portal link to crawl real job openings.</div>
+          <div class="empty-state">Click "Find matching jobs" above or enter a portal link to crawl real job openings.</div>
         </div>
       </div>
     </section>
@@ -559,7 +565,7 @@
               </div>
               <div class="extracted-pill">
                 <span class="pill-label">Email:</span>
-                <span class="pill-value" id="displayEmail">shivamvishwa844@gmail.com</span>
+                <span class="pill-value" id="displayEmail"></span>
               </div>
               <div class="extracted-pill">
                 <span class="pill-label">Phone:</span>
@@ -623,7 +629,7 @@
           <div class="form-row">
             <div class="form-group">
               <label for="dateOfBirth">Date of Birth <span class="req">*</span></label>
-              <input type="date" id="dateOfBirth" required>
+              <input type="date" id="dateOfBirth">
             </div>
             <div class="form-group">
               <label for="gender">Gender</label>
@@ -640,7 +646,11 @@
             </div>
           </div>
 
-          <h3 class="section-heading">Preferences & Eligibility (Crucial for ATS)</h3>
+          <h3 class="section-heading">Preferences & Eligibility</h3>
+          <div class="form-row">
+            <div class="form-group"><label for="graduationYear">Graduation year</label><input type="number" id="graduationYear" min="2000" max="2099" placeholder="2028"></div>
+            <div class="form-group"><label for="targetRegion">Target region</label><input id="targetRegion" placeholder="Pune or India"></div>
+          </div>
           <div class="form-row">
             <div class="form-group">
               <label for="experienceLevel">Experience Level</label>
@@ -696,7 +706,7 @@
           <div class="form-row">
             <div class="form-group">
               <label for="credAccountEmail">Portal Login Email</label>
-              <input type="email" id="credAccountEmail" value="shivamvishwa844@gmail.com">
+              <input type="email" id="credAccountEmail" value="">
             </div>
             <div class="form-group">
               <label for="credDefaultPassword">Default Portal Password <span class="text-muted">(Optional - agent will prompt if left blank)</span></label>
