@@ -333,7 +333,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (err) {
       alert(`Error starting agent: ${err.message}`);
       startApplyBtn.disabled = false;
-      startApplyBtn.innerHTML = '<span class="btn-icon">⚡</span> Launch Application Agent';
+      startApplyBtn.innerHTML = '<span class="action-arrow">→</span>';
     }
   });
 
@@ -455,9 +455,9 @@ document.addEventListener('DOMContentLoaded', () => {
           if (authGateFormSection) authGateFormSection.classList.remove('hidden');
           if (authGateVerifySection) authGateVerifySection.classList.add('hidden');
           if (btnSubmitAuthCredentials) {
-            btnSubmitAuthCredentials.innerHTML = details.action === 'SIGN_IN'
-              ? '🔑 Sign In & Proceed Application'
-              : '🚀 Create Account & Proceed Application';
+            btnSubmitAuthCredentials.textContent = details.action === 'SIGN_IN'
+              ? 'Sign in & continue'
+              : 'Create account & continue';
           }
         } else {
           if (authGateFormSection) authGateFormSection.classList.add('hidden');
@@ -526,13 +526,15 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    // Radar Emoji
+    // Status label inside icon box
     if (heroRadarEmoji) {
-      if (isRunning) heroRadarEmoji.textContent = '⚡';
-      else if (isPaused) heroRadarEmoji.textContent = '🛑';
-      else if (isFailed) heroRadarEmoji.textContent = '❌';
-      else if (isComplete) heroRadarEmoji.textContent = '🎉';
-      else heroRadarEmoji.textContent = '🤖';
+      heroRadarEmoji.style.fontSize = '0.72rem';
+      heroRadarEmoji.style.fontWeight = '700';
+      if (isRunning) heroRadarEmoji.textContent = 'RUN';
+      else if (isPaused) heroRadarEmoji.textContent = 'WAIT';
+      else if (isFailed) heroRadarEmoji.textContent = 'ERR';
+      else if (isComplete) heroRadarEmoji.textContent = 'OK';
+      else heroRadarEmoji.textContent = 'AF';
     }
 
     // Action Chip Tag
@@ -659,28 +661,12 @@ document.addEventListener('DOMContentLoaded', () => {
       timestamp = logItem.timestamp || new Date().toLocaleTimeString();
     }
 
-    const tagIconMap = {
-      'NAVIGATE': '🌐',
-      'SCAN': '🔍',
-      'AI_THINK': '✨',
-      'AUTOFILL': '📝',
-      'ATTACH': '📎',
-      'SNAPSHOT': '📸',
-      'VERIFY': '🛡️',
-      'SUBMIT': '⚡',
-      'SUCCESS': '✅',
-      'ERROR': '❌',
-      'ALERT': '⚠️',
-      'INFO': 'ℹ️'
-    };
-
-    const icon = tagIconMap[actionTag] || 'ℹ️';
     const chipClass = `chip-${actionTag.toLowerCase()}`;
 
     const entry = document.createElement('div');
     entry.className = `log-entry log-${type}`;
     entry.innerHTML = `
-      <span class="log-chip ${chipClass}">${icon} ${actionTag}</span>
+      <span class="log-chip ${chipClass}">${actionTag}</span>
       <span class="log-time">${escapeHtml(timestamp)}</span>
       <span class="log-text">${escapeHtml(text)}</span>
     `;
@@ -700,7 +686,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const item = document.createElement('div');
       item.className = 'field-item';
       item.innerHTML = `
-        <span class="field-label">${escapeHtml(f.label || 'Field')} ${f.isAiGenerated ? '✨ (AI Generated)' : ''}</span>
+        <span class="field-label">${escapeHtml(f.label || 'Field')} ${f.isAiGenerated ? '(AI)' : ''}</span>
         <div class="field-val">${escapeHtml(f.value || '')}</div>
       `;
       filledFieldsList.appendChild(item);
@@ -725,7 +711,7 @@ document.addEventListener('DOMContentLoaded', () => {
   async function discoverCompanies() {
     if (btnDiscoverIndiaCompanies) {
       btnDiscoverIndiaCompanies.disabled = true;
-      btnDiscoverIndiaCompanies.innerHTML = '<span>⚡ Scanning Portals...</span>';
+      btnDiscoverIndiaCompanies.textContent = 'Scanning...';
     }
     if (discoveredCompaniesGrid) {
       discoveredCompaniesGrid.innerHTML = '<div class="empty-state">Checking current employer postings...</div>';
@@ -752,7 +738,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } finally {
       if (btnDiscoverIndiaCompanies) {
         btnDiscoverIndiaCompanies.disabled = false;
-        btnDiscoverIndiaCompanies.innerHTML = '<span>⚡ Find matching jobs</span>';
+        btnDiscoverIndiaCompanies.textContent = 'Find matching jobs';
       }
     }
   }
@@ -786,7 +772,7 @@ document.addEventListener('DOMContentLoaded', () => {
       rolesResults.innerHTML = `<div class="empty-state" style="color:var(--rose)">Error: ${escapeHtml(err.message)}</div>`;
     } finally {
       searchRolesBtn.disabled = false;
-      searchRolesBtn.innerHTML = '<span>🔍 Crawl Portal DOM</span>';
+      searchRolesBtn.textContent = 'Scan portal';
     }
   }
 
@@ -803,9 +789,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const banner = document.createElement('div');
       banner.style.cssText = 'padding: 0.8rem 1.2rem; margin-bottom: 1rem; background: rgba(139, 92, 246, 0.15); border: 1px solid var(--primary); border-radius: 8px; font-size: 0.85rem; color: #e2e8f0;';
       banner.innerHTML = `
-        ✨ <strong>Spelling Auto-Corrected:</strong> "<em>${escapeHtml(meta.originalQuery)}</em>" ➔ <strong>"${escapeHtml(meta.queryUsed)}"</strong>
-        <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:0.2rem;">
-          Semantic role expansion active: Matching Frontend, Backend, Full Stack, SDE & Platform positions.
+        <strong>Query normalized:</strong> "<em>${escapeHtml(meta.originalQuery)}</em>" → <strong>"${escapeHtml(meta.queryUsed)}"</strong>
+        <div style="font-size:0.76rem; color:var(--text-secondary); margin-top:0.2rem;">
+          Role expansion active across matching engineering titles.
         </div>
       `;
       container.appendChild(banner);
@@ -829,14 +815,14 @@ document.addEventListener('DOMContentLoaded', () => {
             <h4 class="role-title">${escapeHtml(job.title)}${job.company ? ' · ' + escapeHtml(job.company) : ''}</h4>
             <span class="match-score" style="color:${scoreColor}; border-color:${scoreColor}40;">${job.matchScore}% Match</span>
           </div>
-          <div class="role-location">📍 ${escapeHtml(job.location || 'Location Not Specified')} • ${job.isFresherFriendly ? '🌱 Fresher Friendly' : '⚡ Experience Required'}</div>
+          <div class="role-location">${escapeHtml(job.location || 'Location not specified')} · ${job.isFresherFriendly ? 'Entry level' : 'Experience required'}</div>
           ${skillsHtml}
-          <div style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:1rem; line-height:1.4;">
-            💡 <strong>Match Reason:</strong> ${escapeHtml(job.reason || 'General role match')}
+          <div style="font-size:0.78rem; color:var(--text-secondary); margin-bottom:0.9rem; line-height:1.45;">
+            ${escapeHtml(job.reason || 'Role match')}
           </div>
         </div>
         <button class="btn btn-primary btn-apply-direct" data-url="${escapeHtml(job.url || '')}" data-title="${escapeHtml(job.title)}">
-          ⚡ Auto-Apply with Agent
+          Auto-apply →
         </button>
       `;
 
@@ -906,7 +892,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     uploadStatusText.className = 'file-status status-loading';
-    uploadStatusText.innerHTML = '⏳ <strong>Parsing resume...</strong> Extracting skills, education, and links.';
+    uploadStatusText.innerHTML = 'Parsing résumé...';
     const formData = new FormData();
     formData.append('resume', file);
 
@@ -920,10 +906,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (data.isDuplicate) {
         uploadStatusText.className = 'file-status status-loading';
-        uploadStatusText.innerHTML = `ℹ️ <strong>Already Uploaded:</strong> "${file.name}" is already saved. Switched to active.`;
+        uploadStatusText.innerHTML = `<strong>Already saved:</strong> "${escapeHtml(file.name)}" set as active.`;
       } else {
         uploadStatusText.className = 'file-status status-success';
-        uploadStatusText.innerHTML = `✅ <strong>Resume parsed & saved:</strong> "${file.name}"`;
+        uploadStatusText.innerHTML = `<strong>Saved:</strong> "${escapeHtml(file.name)}" parsed.`;
       }
 
       loadResumes();
@@ -939,7 +925,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     } catch (err) {
       uploadStatusText.className = 'file-status status-error';
-      uploadStatusText.innerHTML = `❌ <strong>Upload error:</strong> ${escapeHtml(err.message)}`;
+      uploadStatusText.innerHTML = `<strong>Upload error:</strong> ${escapeHtml(err.message)}`;
     }
   }
 
@@ -964,16 +950,16 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="resume-item-card ${isActive ? 'is-active' : ''}">
           <div>
             <div class="resume-item-name">
-              <span>📄 ${escapeHtml(r.originalName || r.fileName)}</span>
-              ${isActive ? '<span class="badge badge-success" style="font-size:0.7rem;">✓ Active Resume</span>' : ''}
+              <span>${escapeHtml(r.originalName || r.fileName)}</span>
+              ${isActive ? '<span class="badge badge-success" style="font-size:0.68rem;">Active</span>' : ''}
             </div>
             <div class="resume-item-meta">
-              Skills: ${(r.skills?.languages || []).slice(0, 4).join(', ') || 'Parsed'} • Uploaded: ${new Date(r.uploadedAt).toLocaleDateString()}
+              Skills: ${(r.skills?.languages || []).slice(0, 4).join(', ') || 'Parsed'} · Uploaded ${new Date(r.uploadedAt).toLocaleDateString()}
             </div>
           </div>
-          <div style="display:flex; align-items:center; gap:0.6rem;">
-            ${!isActive ? `<button class="btn-secondary" onclick="activateResume('${r.id}')" style="padding:0.4rem 0.8rem; font-size:0.78rem;">Use This Resume</button>` : ''}
-            <button class="btn-danger" onclick="deleteResume('${r.id}')" title="Delete Resume">🗑️</button>
+          <div style="display:flex; align-items:center; gap:0.5rem;">
+            ${!isActive ? `<button class="btn-secondary" onclick="activateResume('${r.id}')" style="padding:0.35rem 0.7rem; font-size:0.75rem;">Set active</button>` : ''}
+            <button class="btn-danger" onclick="deleteResume('${r.id}')" title="Delete résumé">Delete</button>
           </div>
         </div>
       `;
@@ -1126,9 +1112,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const inspectorGradYear = document.getElementById('inspectorGradYear');
       const inspectorSkillsWrap = document.getElementById('inspectorSkillsWrap');
 
-      if (chatResumeChip) chatResumeChip.textContent = resumeName ? `📄 ${resumeName.slice(0, 22)}` : '📄 No resume';
-      if (capsuleResumeBadge) capsuleResumeBadge.textContent = resumeName ? `Resume: ${resumeName.slice(0, 20)}` : 'Resume: Not set';
-      if (chatCohortChip) chatCohortChip.textContent = prefs.graduationYear ? `🎓 Class ${prefs.graduationYear}` : '🎓 Cohort N/A';
+      if (chatResumeChip) chatResumeChip.textContent = resumeName ? resumeName.slice(0, 22) : 'No résumé';
+      if (capsuleResumeBadge) capsuleResumeBadge.textContent = resumeName ? `Résumé: ${resumeName.slice(0, 22)}` : 'Résumé: Not set';
+      if (chatCohortChip) chatCohortChip.textContent = prefs.graduationYear ? `Class of ${prefs.graduationYear}` : 'Cohort N/A';
       if (inspectorResumeName) inspectorResumeName.textContent = resumeName || 'None uploaded';
       if (inspectorTargetRole) inspectorTargetRole.textContent = (prefs.preferredRoles || [])[0] || 'Software Engineer';
       if (inspectorRegion) inspectorRegion.textContent = prefs.targetRegion || 'Flexible';
@@ -1196,7 +1182,7 @@ document.addEventListener('DOMContentLoaded', () => {
       alert('Error saving profile: ' + err.message);
     } finally {
       saveBtn.disabled = false;
-      saveBtn.textContent = '💾 Save Profile & Fallbacks';
+      saveBtn.textContent = 'Save profile';
     }
   });
 
@@ -1349,7 +1335,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="snapshot-thumb-wrap" onclick="openSnapshotLightbox('${snap.url}', '${encodeURIComponent(snap.title)}', '${encodeURIComponent(snap.action)}', '${snap.timestamp}', '${badgeText}')">
               <img src="${snap.url}" alt="${escapeHtml(snap.title)}" class="snapshot-thumb" loading="lazy" />
               <span class="snapshot-overlay-badge ${badgeClass}">${badgeText}</span>
-              <span class="snapshot-zoom-hint">🔍 Enlarge</span>
+              <span class="snapshot-zoom-hint">Enlarge</span>
             </div>
             <div class="snapshot-info">
               <div class="snapshot-title-row">
@@ -1357,7 +1343,7 @@ document.addEventListener('DOMContentLoaded', () => {
               </div>
               <p class="snapshot-card-desc">${escapeHtml(snap.action)}</p>
               <div class="snapshot-card-footer">
-                <span class="snapshot-time">🕒 ${snap.timestamp} ${sizeKb ? `• ${sizeKb} KB` : ''}</span>
+                <span class="snapshot-time">${snap.timestamp} ${sizeKb ? `· ${sizeKb} KB` : ''}</span>
                 <button type="button" class="btn-inspect-snapshot" onclick="openSnapshotLightbox('${snap.url}', '${encodeURIComponent(snap.title)}', '${encodeURIComponent(snap.action)}', '${snap.timestamp}', '${badgeText}')">
                   Inspect
                 </button>
@@ -1410,7 +1396,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!confirmPurge) return;
 
       btnPurgeScreenshots.disabled = true;
-      btnPurgeScreenshots.innerHTML = '<span>⏳ Cleaning...</span>';
+      btnPurgeScreenshots.textContent = 'Cleaning...';
 
       try {
         const res = await fetch('/api/screenshots/purge', { method: 'POST' });
@@ -1431,7 +1417,7 @@ document.addEventListener('DOMContentLoaded', () => {
         alert('Error purging snapshots: ' + err.message);
       } finally {
         btnPurgeScreenshots.disabled = false;
-        btnPurgeScreenshots.innerHTML = '<span>🗑️ Clean Storage</span>';
+        btnPurgeScreenshots.textContent = 'Clear storage';
       }
     });
   }
@@ -1883,11 +1869,11 @@ document.addEventListener('DOMContentLoaded', () => {
               <div class="cjc-title">${escapeHtml(job.title)}${job.company ? ' · ' + escapeHtml(job.company) : ''}</div>
               <span class="cjc-score">${job.matchScore || 0}%</span>
             </div>
-            <div class="cjc-meta">📍 ${escapeHtml(job.location || 'Flexible')}</div>
+            <div class="cjc-meta">${escapeHtml(job.location || 'Flexible')}</div>
             <p class="cjc-reason">${escapeHtml(job.reason || '')}</p>
           </div>
           <div class="cjc-actions">
-            <button type="button" class="btn-cjc-apply">Auto-Apply →</button>
+            <button type="button" class="btn-cjc-apply">Auto-apply →</button>
           </div>
         `;
         card.querySelector('.btn-cjc-apply').addEventListener('click', () => {
@@ -1935,9 +1921,9 @@ document.addEventListener('DOMContentLoaded', () => {
       actions.className = 'chat-url-actions';
       const targetUrl = data.payload.url;
       actions.innerHTML = `
-        <button type="button" class="btn-url-launch" data-launch="review">🛡️ Launch in Review Mode</button>
-        <button type="button" class="btn-url-launch ember" data-launch="auto">⚡ Launch Auto-Pilot</button>
-        <button type="button" class="btn-url-launch secondary" data-launch="console">Open in Target Apply →</button>
+        <button type="button" class="btn-url-launch" data-launch="review">Launch in review mode</button>
+        <button type="button" class="btn-url-launch ember" data-launch="auto">Launch auto-submit</button>
+        <button type="button" class="btn-url-launch secondary" data-launch="console">Open in Applications →</button>
       `;
       actions.querySelector('[data-launch="review"]').addEventListener('click', () => launchJobFromChat(targetUrl, '', '', '', 'review'));
       actions.querySelector('[data-launch="auto"]').addEventListener('click', () => launchJobFromChat(targetUrl, '', '', '', 'auto'));
