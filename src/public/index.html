@@ -3,39 +3,41 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AgentFlow | Autonomous Career & ATS Application Copilot</title>
+  <title>AgentFlow — Career Automation Workspace</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500;1,6..72,600&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="af-body">
 
   <!-- ======================================================================
-       STAGE 1: EDITORIAL LANDING PAGE (Warm Ivory + Original Animated Studio)
+       STAGE 1: EDITORIAL LANDING PAGE
        ====================================================================== -->
   <section id="viewLanding" class="app-stage stage-landing">
     <header class="landing-nav">
       <div class="landing-nav-inner">
         <a href="#top" class="af-brand" id="landingBrandLink">
-          <span class="af-logo-mark">
-            <span class="logo-dot"></span>
-            <span class="logo-dot"></span>
-            <span class="logo-dot"></span>
+          <span class="af-logo-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="6" cy="12" r="2.2"/>
+              <circle cx="12" cy="12" r="2.2"/>
+              <circle cx="18" cy="12" r="2.2"/>
+            </svg>
           </span>
           <span class="af-brand-name">AgentFlow</span>
         </a>
 
         <nav class="landing-links" aria-label="Primary">
-          <a href="#howItWorks" class="landing-link active">For candidates</a>
-          <a href="#howItWorks" class="landing-link">How it works</a>
-          <button type="button" class="landing-link landing-link-btn" data-open-auth="login">Log in</button>
-          <button type="button" class="landing-link landing-link-btn" data-open-workspace="tab-matcher">Live Radar</button>
+          <a href="#howItWorks" class="landing-link active">Overview</a>
+          <a href="#howItWorks" class="landing-link">Workflow</a>
+          <button type="button" class="landing-link landing-link-btn" data-open-auth="login">Sign in</button>
+          <button type="button" class="landing-link landing-link-btn" data-open-workspace="tab-matcher">Job search</button>
         </nav>
 
         <div class="landing-nav-actions">
           <button type="button" class="btn-editorial-dark" id="btnNavMeetAgent">
-            <span>Meet AgentFlow</span>
+            <span>Get started</span>
             <span class="arrow-ne">↗</span>
           </button>
         </div>
@@ -44,60 +46,52 @@
 
     <main class="landing-hero" id="top">
       <div class="landing-hero-grid">
-        <!-- Left Copy Column -->
         <div class="landing-copy">
           <h1 class="landing-headline">
             Your career has<br>
             an <span class="serif-italic">autonomous</span> agent.
           </h1>
           <p class="landing-subtitle">
-            AgentFlow discovers verified openings around your graduation year and region, tailors your résumé per posting, and fills multi-step ATS forms while you stay in control.
+            Discover verified openings around your graduation year and region, tailor your résumé per posting, and fill multi-step ATS applications with review control.
           </p>
 
           <div class="landing-cta-row">
             <button type="button" class="btn-editorial-dark btn-editorial-lg" id="btnHeroMeetAgent">
-              <span>Meet AgentFlow</span>
+              <span>Get started</span>
               <span class="arrow-ne">↗</span>
             </button>
             <button type="button" class="btn-editorial-ghost" id="btnHeroSkipWorkspace">
-              Open workspace directly →
+              Open workspace
             </button>
           </div>
 
           <div class="landing-meta-line">
             <span>Start with your résumé. Open-source ATS engine.</span>
-            <span class="meta-divider">•</span>
-            <span class="meta-badge"><span class="meta-badge-dot"></span> Gemini Failover Powered</span>
           </div>
         </div>
 
-        <!-- Right Interactive Animated Studio Scene (Original Isometric Illustration) -->
+        <!-- Original Interactive Animated Studio Illustration -->
         <div class="landing-illustration-wrap">
           <div class="watercolor-wash wash-amber"></div>
           <div class="watercolor-wash wash-sage"></div>
 
           <div class="studio-scene-card" id="studioScene">
-            <svg viewBox="0 0 640 500" class="studio-svg" role="img" aria-label="Animated candidate and AI agent collaborating at an isometric career studio desk">
+            <svg viewBox="0 0 640 500" class="studio-svg" role="img" aria-label="Animated candidate and AI agent collaborating at an isometric workspace">
               <defs>
                 <linearGradient id="deskTopGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#FFFDF9"/>
-                  <stop offset="100%" stop-color="#F1ECE1"/>
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="100%" stop-color="#F2EFE9"/>
                 </linearGradient>
                 <linearGradient id="holoBeamGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#0F766E" stop-opacity="0.28"/>
+                  <stop offset="0%" stop-color="#0F766E" stop-opacity="0.18"/>
                   <stop offset="100%" stop-color="#0F766E" stop-opacity="0"/>
                 </linearGradient>
-                <linearGradient id="cardAccentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#0F766E"/>
-                  <stop offset="100%" stop-color="#115E59"/>
-                </linearGradient>
                 <filter id="softShadow" x="-15%" y="-15%" width="130%" height="140%">
-                  <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#191815" flood-opacity="0.09"/>
+                  <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#18181B" flood-opacity="0.07"/>
                 </filter>
               </defs>
 
-              <!-- Subtle Isometric Floor Grid -->
-              <g opacity="0.22" stroke="#8C7E6A" stroke-width="0.9" fill="none">
+              <g opacity="0.2" stroke="#8C857B" stroke-width="0.9" fill="none">
                 <path d="M120 340 L320 230 L530 345 L330 455 Z"/>
                 <path d="M170 368 L370 258"/>
                 <path d="M220 395 L420 285"/>
@@ -106,213 +100,173 @@
                 <path d="M270 258 L480 372"/>
               </g>
 
-              <!-- Stacked Portfolio Papers on Floor -->
               <g class="scene-papers" transform="translate(115, 348)">
-                <polygon points="0,12 46,-10 82,8 36,30" fill="#FAF7F0" stroke="#1E1D1A" stroke-width="1.4"/>
-                <polygon points="2,6 48,-16 84,2 38,24" fill="#FFFDF8" stroke="#1E1D1A" stroke-width="1.4"/>
-                <polygon points="4,0 50,-22 86,-4 40,18" fill="#FFFFFF" stroke="#1E1D1A" stroke-width="1.4"/>
-                <line x1="20" y1="0" x2="50" y2="-13" stroke="#EA580C" stroke-width="1.8" stroke-linecap="round"/>
-                <line x1="26" y1="6" x2="60" y2="-9" stroke="#9C9588" stroke-width="1.4" stroke-linecap="round"/>
+                <polygon points="0,12 46,-10 82,8 36,30" fill="#FAF8F5" stroke="#27272A" stroke-width="1.3"/>
+                <polygon points="2,6 48,-16 84,2 38,24" fill="#FFFFFF" stroke="#27272A" stroke-width="1.3"/>
+                <polygon points="4,0 50,-22 86,-4 40,18" fill="#FFFFFF" stroke="#27272A" stroke-width="1.3"/>
+                <line x1="20" y1="0" x2="50" y2="-13" stroke="#0F766E" stroke-width="1.6" stroke-linecap="round"/>
+                <line x1="26" y1="6" x2="60" y2="-9" stroke="#A1A1AA" stroke-width="1.3" stroke-linecap="round"/>
               </g>
 
-              <!-- AI Agent Desk Chair (Back Right) -->
-              <g class="ai-chair" stroke="#1E1D1A" stroke-width="1.6" stroke-linejoin="round">
+              <g class="ai-chair" stroke="#27272A" stroke-width="1.5" stroke-linejoin="round">
                 <line x1="425" y1="228" x2="425" y2="288"/>
                 <line x1="472" y1="248" x2="472" y2="305"/>
-                <polygon points="402,216 456,190 492,208 438,234" fill="#EFECE4"/>
-                <polygon points="442,135 492,160 492,208 442,184" fill="#FAF8F3"/>
+                <polygon points="402,216 456,190 492,208 438,234" fill="#F4F4F5"/>
+                <polygon points="442,135 492,160 492,208 442,184" fill="#FAFAFA"/>
               </g>
 
-              <!-- Figure 2: AI Copilot Companion Seated at Terminal (Back Right) -->
               <g class="agent-figure">
-                <!-- Gentle breathing / typing group -->
-                <!-- Torso & Coat -->
-                <path d="M408 164 C408 144, 452 142, 458 164 L464 212 L414 232 Z" fill="#E6F2EF" stroke="#1E1D1A" stroke-width="1.7" stroke-linejoin="round"/>
-                <!-- Neck & Sleek Copilot Head -->
-                <rect x="424" y="132" width="12" height="14" rx="4" fill="#FFFDF9" stroke="#1E1D1A" stroke-width="1.6"/>
-                <rect x="410" y="96" width="42" height="40" rx="18" fill="#FFFDF9" stroke="#1E1D1A" stroke-width="1.8"/>
-                <!-- Glowing Teal AI Visor -->
-                <rect x="413" y="109" width="28" height="12" rx="6" fill="#0F766E"/>
-                <circle class="visor-eye-1" cx="421" cy="115" r="2.2" fill="#99F6E4"/>
-                <circle class="visor-eye-2" cx="433" cy="115" r="2.2" fill="#99F6E4"/>
-                <!-- Subtle Halo / Antenna Signal Node -->
-                <line x1="431" y1="96" x2="431" y2="85" stroke="#1E1D1A" stroke-width="1.6"/>
-                <circle class="agent-beacon" cx="431" cy="82" r="4.5" fill="#EA580C" stroke="#1E1D1A" stroke-width="1.3"/>
-                <circle class="agent-beacon-ring" cx="431" cy="82" r="9" fill="none" stroke="#EA580C" stroke-width="1.2" opacity="0.6"/>
-                <!-- Agent Arms reaching toward holo keyboard -->
-                <path class="agent-arm-left" d="M412 168 L384 198 L402 206" fill="none" stroke="#1E1D1A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-                <path class="agent-arm-left" d="M412 168 L384 198 L402 206" fill="none" stroke="#E6F2EF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-                <path class="agent-arm-right" d="M446 172 L422 206 L402 212" fill="none" stroke="#1E1D1A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-                <path class="agent-arm-right" d="M446 172 L422 206 L402 212" fill="none" stroke="#E6F2EF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M408 164 C408 144, 452 142, 458 164 L464 212 L414 232 Z" fill="#E8F0EE" stroke="#27272A" stroke-width="1.6" stroke-linejoin="round"/>
+                <rect x="424" y="132" width="12" height="14" rx="4" fill="#FFFFFF" stroke="#27272A" stroke-width="1.5"/>
+                <rect x="410" y="96" width="42" height="40" rx="18" fill="#FFFFFF" stroke="#27272A" stroke-width="1.6"/>
+                <rect x="413" y="109" width="28" height="12" rx="6" fill="#18181B"/>
+                <circle class="visor-eye-1" cx="421" cy="115" r="2" fill="#5EEAD4"/>
+                <circle class="visor-eye-2" cx="433" cy="115" r="2" fill="#5EEAD4"/>
+                <line x1="431" y1="96" x2="431" y2="85" stroke="#27272A" stroke-width="1.5"/>
+                <circle class="agent-beacon" cx="431" cy="82" r="4" fill="#0F766E" stroke="#27272A" stroke-width="1.2"/>
+                <circle class="agent-beacon-ring" cx="431" cy="82" r="9" fill="none" stroke="#0F766E" stroke-width="1.2" opacity="0.5"/>
+                <path class="agent-arm-left" d="M412 168 L384 198 L402 206" fill="none" stroke="#27272A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path class="agent-arm-left" d="M412 168 L384 198 L402 206" fill="none" stroke="#E8F0EE" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path class="agent-arm-right" d="M446 172 L422 206 L402 212" fill="none" stroke="#27272A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path class="agent-arm-right" d="M446 172 L422 206 L402 212" fill="none" stroke="#E8F0EE" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
               </g>
 
-              <!-- Central Isometric Studio Desk -->
               <g class="studio-desk" filter="url(#softShadow)">
-                <!-- Desk Legs -->
-                <line x1="204" y1="258" x2="204" y2="352" stroke="#1E1D1A" stroke-width="3.2" stroke-linecap="round"/>
-                <line x1="335" y1="325" x2="335" y2="424" stroke="#1E1D1A" stroke-width="3.2" stroke-linecap="round"/>
-                <line x1="468" y1="256" x2="468" y2="348" stroke="#1E1D1A" stroke-width="3.2" stroke-linecap="round"/>
-                <line x1="336" y1="196" x2="336" y2="275" stroke="#1E1D1A" stroke-width="2.6" stroke-linecap="round" opacity="0.5"/>
-
-                <!-- Desk Side Edge -->
-                <polygon points="190,248 335,322 482,248 482,258 335,332 190,258" fill="#E3DDD1" stroke="#1E1D1A" stroke-width="1.6" stroke-linejoin="round"/>
-                <!-- Desk Top Surface -->
-                <polygon points="190,248 335,175 482,248 335,322" fill="url(#deskTopGrad)" stroke="#1E1D1A" stroke-width="1.8" stroke-linejoin="round"/>
+                <line x1="204" y1="258" x2="204" y2="352" stroke="#27272A" stroke-width="3" stroke-linecap="round"/>
+                <line x1="335" y1="325" x2="335" y2="424" stroke="#27272A" stroke-width="3" stroke-linecap="round"/>
+                <line x1="468" y1="256" x2="468" y2="348" stroke="#27272A" stroke-width="3" stroke-linecap="round"/>
+                <line x1="336" y1="196" x2="336" y2="275" stroke="#27272A" stroke-width="2.4" stroke-linecap="round" opacity="0.45"/>
+                <polygon points="190,248 335,322 482,248 482,258 335,332 190,258" fill="#E4E4E7" stroke="#27272A" stroke-width="1.5" stroke-linejoin="round"/>
+                <polygon points="190,248 335,175 482,248 335,322" fill="url(#deskTopGrad)" stroke="#27272A" stroke-width="1.6" stroke-linejoin="round"/>
               </g>
 
-              <!-- Desk Props: Tailored Resume Sheet + Scan Beam + Applied Tray -->
               <g class="desk-props">
-                <!-- Glowing Tailored Resume Document on Desk -->
                 <g class="resume-sheet-group">
-                  <polygon points="295,246 346,220 385,240 334,266" fill="#FFFFFF" stroke="#1E1D1A" stroke-width="1.5"/>
+                  <polygon points="295,246 346,220 385,240 334,266" fill="#FFFFFF" stroke="#27272A" stroke-width="1.4"/>
                   <line x1="312" y1="244" x2="344" y2="228" stroke="#0F766E" stroke-width="2" stroke-linecap="round"/>
-                  <line x1="319" y1="249" x2="355" y2="231" stroke="#A8A29E" stroke-width="1.5" stroke-linecap="round"/>
-                  <line x1="326" y1="254" x2="358" y2="238" stroke="#A8A29E" stroke-width="1.5" stroke-linecap="round"/>
-                  <!-- Animated Scan Beam Sweeping Resume -->
-                  <line class="resume-scan-line" x1="305" y1="242" x2="342" y2="261" stroke="#0F766E" stroke-width="2.5" stroke-linecap="round"/>
+                  <line x1="319" y1="249" x2="355" y2="231" stroke="#A1A1AA" stroke-width="1.4" stroke-linecap="round"/>
+                  <line x1="326" y1="254" x2="358" y2="238" stroke="#A1A1AA" stroke-width="1.4" stroke-linecap="round"/>
+                  <line class="resume-scan-line" x1="305" y1="242" x2="342" y2="261" stroke="#0F766E" stroke-width="2.2" stroke-linecap="round"/>
                 </g>
 
-                <!-- AI Holo-Pad & Coffee Mug -->
-                <polygon points="376,224 414,205 436,216 398,235" fill="#181715" stroke="#1E1D1A" stroke-width="1.4"/>
+                <polygon points="376,224 414,205 436,216 398,235" fill="#18181B" stroke="#27272A" stroke-width="1.3"/>
                 <polygon points="382,223 413,208 429,216 398,231" fill="#0F766E" opacity="0.85"/>
 
-                <!-- Candidate's Coffee Mug + Animated Steam -->
                 <g transform="translate(245, 240)">
-                  <ellipse cx="0" cy="6" rx="10" ry="5.5" fill="#FAF7F0" stroke="#1E1D1A" stroke-width="1.4"/>
-                  <path d="M-10 -6 L-10 6 A10 5.5 0 0 0 10 6 L10 -6 Z" fill="#FDE68A" stroke="#1E1D1A" stroke-width="1.4"/>
-                  <ellipse cx="0" cy="-6" rx="10" ry="5.5" fill="#78350F" stroke="#1E1D1A" stroke-width="1.4"/>
-                  <path class="steam-wisp wisp-1" d="M-3 -14 Q-7 -22 -2 -29" fill="none" stroke="#A8A29E" stroke-width="1.5" stroke-linecap="round"/>
-                  <path class="steam-wisp wisp-2" d="M4 -13 Q8 -21 3 -28" fill="none" stroke="#A8A29E" stroke-width="1.5" stroke-linecap="round"/>
+                  <ellipse cx="0" cy="6" rx="10" ry="5.5" fill="#FAFAFA" stroke="#27272A" stroke-width="1.3"/>
+                  <path d="M-10 -6 L-10 6 A10 5.5 0 0 0 10 6 L10 -6 Z" fill="#F4F4F5" stroke="#27272A" stroke-width="1.3"/>
+                  <ellipse cx="0" cy="-6" rx="10" ry="5.5" fill="#78350F" stroke="#27272A" stroke-width="1.3"/>
+                  <path class="steam-wisp wisp-1" d="M-3 -14 Q-7 -22 -2 -29" fill="none" stroke="#A1A1AA" stroke-width="1.4" stroke-linecap="round"/>
+                  <path class="steam-wisp wisp-2" d="M4 -13 Q8 -21 3 -28" fill="none" stroke="#A1A1AA" stroke-width="1.4" stroke-linecap="round"/>
                 </g>
 
-                <!-- Desk Nameplates -->
                 <g transform="translate(354, 198)">
-                  <polygon points="0,12 42,-8 48,6 6,26" fill="#0F766E" stroke="#1E1D1A" stroke-width="1.3"/>
-                  <text x="11" y="13" fill="#FFFFFF" font-size="9.5" font-weight="600" font-family="Plus Jakarta Sans, sans-serif" transform="rotate(-24 14 10)">agent</text>
+                  <polygon points="0,12 42,-8 48,6 6,26" fill="#18181B" stroke="#27272A" stroke-width="1.2"/>
+                  <text x="11" y="13" fill="#FFFFFF" font-size="9" font-weight="600" font-family="Inter, sans-serif" transform="rotate(-24 14 10)">agent</text>
                 </g>
                 <g transform="translate(234, 270)">
-                  <polygon points="0,0 40,20 35,33 -5,13" fill="#FFFDF9" stroke="#1E1D1A" stroke-width="1.3"/>
-                  <text x="10" y="16" fill="#181715" font-size="9.5" font-weight="600" font-family="Plus Jakarta Sans, sans-serif" transform="rotate(26 12 14)">you</text>
+                  <polygon points="0,0 40,20 35,33 -5,13" fill="#FFFFFF" stroke="#27272A" stroke-width="1.2"/>
+                  <text x="10" y="16" fill="#18181B" font-size="9" font-weight="600" font-family="Inter, sans-serif" transform="rotate(26 12 14)">you</text>
                 </g>
               </g>
 
-              <!-- Floating Interactive Job Match Cards Orbiting Between Agent & Candidate -->
               <g class="floating-holo-cards">
-                <!-- Holographic Projection Cone -->
                 <polygon points="340,222 250,105 425,105" fill="url(#holoBeamGrad)"/>
 
-                <!-- Floating Card 1: Match Card -->
                 <g class="float-card float-card-1" filter="url(#softShadow)">
-                  <rect x="210" y="92" width="128" height="58" rx="11" fill="#FFFFFF" stroke="#1E1D1A" stroke-width="1.4"/>
-                  <circle cx="228" cy="112" r="8" fill="#0F766E"/>
-                  <text x="225" y="115" fill="#fff" font-size="8" font-weight="700">S</text>
-                  <text x="242" y="112" fill="#181715" font-size="9.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">SDE Intern</text>
-                  <text x="242" y="124" fill="#6B665D" font-size="8" font-family="Plus Jakarta Sans, sans-serif">Bengaluru · 94% match</text>
-                  <rect x="220" y="132" width="54" height="12" rx="6" fill="#E6F4F1"/>
-                  <text x="228" y="140.5" fill="#0F766E" font-size="7.2" font-weight="700">Tailored PDF</text>
-                  <rect x="280" y="132" width="46" height="12" rx="6" fill="#181715"/>
-                  <text x="289" y="140.5" fill="#FFFFFF" font-size="7.2" font-weight="600">Applied ✓</text>
+                  <rect x="210" y="92" width="130" height="58" rx="10" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1.2"/>
+                  <circle cx="228" cy="112" r="8" fill="#18181B"/>
+                  <text x="225" y="115" fill="#fff" font-size="8" font-weight="600">S</text>
+                  <text x="242" y="112" fill="#18181B" font-size="9.5" font-weight="600" font-family="Inter, sans-serif">SDE Intern</text>
+                  <text x="242" y="124" fill="#71717A" font-size="7.8" font-family="Inter, sans-serif">Bengaluru · 94% match</text>
+                  <rect x="220" y="132" width="54" height="12" rx="6" fill="#F4F4F5"/>
+                  <text x="227" y="140.5" fill="#18181B" font-size="7" font-weight="600">Tailored PDF</text>
+                  <rect x="280" y="132" width="48" height="12" rx="6" fill="#18181B"/>
+                  <text x="290" y="140.5" fill="#FFFFFF" font-size="7" font-weight="600">Verified</text>
                 </g>
 
-                <!-- Floating Card 2: ATS Form Auto-Fill Chip -->
                 <g class="float-card float-card-2" filter="url(#softShadow)">
-                  <rect x="346" y="76" width="124" height="46" rx="10" fill="#FFFBF2" stroke="#1E1D1A" stroke-width="1.3"/>
-                  <circle cx="363" cy="99" r="7" fill="#EA580C"/>
-                  <path d="M360 99 L362.5 101.5 L367 96.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
-                  <text x="376" y="96" fill="#181715" font-size="9" font-weight="700">ATS Auto-Filled</text>
-                  <text x="376" y="108" fill="#6B665D" font-size="7.8">14 / 14 fields verified</text>
+                  <rect x="348" y="76" width="124" height="46" rx="10" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1.2"/>
+                  <circle cx="364" cy="99" r="7" fill="#0F766E"/>
+                  <path d="M361 99 L363.5 101.5 L368 96.5" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+                  <text x="377" y="96" fill="#18181B" font-size="8.8" font-weight="600" font-family="Inter, sans-serif">ATS Auto-Filled</text>
+                  <text x="377" y="108" fill="#71717A" font-size="7.6" font-family="Inter, sans-serif">14 / 14 fields ready</text>
                 </g>
               </g>
 
-              <!-- Figure 1: Candidate ("you") Seated in Front Left Studio Chair -->
               <g class="candidate-figure">
-                <!-- Legs & Shoes -->
-                <path d="M238 308 L208 352 L195 358" fill="none" stroke="#1E1D1A" stroke-width="11" stroke-linecap="round"/>
-                <path d="M238 308 L208 352 L195 358" fill="none" stroke="#D6CFC2" stroke-width="7.5" stroke-linecap="round"/>
-                <!-- Candidate Torso (Warm Terracotta-Sand Sweater) -->
-                <path d="M222 252 C226 232, 266 232, 272 256 L278 304 L230 318 Z" fill="#E7D4B8" stroke="#1E1D1A" stroke-width="1.7" stroke-linejoin="round"/>
-                <!-- Candidate Head & Headphones -->
-                <circle cx="246" cy="212" r="18" fill="#FFFDF9" stroke="#1E1D1A" stroke-width="1.7"/>
-                <path d="M230 208 C230 194, 260 192, 263 206" fill="none" stroke="#181715" stroke-width="3" stroke-linecap="round"/>
-                <rect x="226" y="205" width="7" height="12" rx="3.5" fill="#EA580C" stroke="#1E1D1A" stroke-width="1.2"/>
-                <!-- Candidate Arm resting near desk/mug -->
-                <path d="M266 254 L292 258 L280 272" fill="none" stroke="#1E1D1A" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M266 254 L292 258 L280 272" fill="none" stroke="#E7D4B8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M238 308 L208 352 L195 358" fill="none" stroke="#27272A" stroke-width="11" stroke-linecap="round"/>
+                <path d="M238 308 L208 352 L195 358" fill="none" stroke="#D4D4D8" stroke-width="7.5" stroke-linecap="round"/>
+                <path d="M222 252 C226 232, 266 232, 272 256 L278 304 L230 318 Z" fill="#EAE5DC" stroke="#27272A" stroke-width="1.6" stroke-linejoin="round"/>
+                <circle cx="246" cy="212" r="18" fill="#FFFFFF" stroke="#27272A" stroke-width="1.6"/>
+                <path d="M230 208 C230 194, 260 192, 263 206" fill="none" stroke="#18181B" stroke-width="2.8" stroke-linecap="round"/>
+                <rect x="226" y="205" width="7" height="12" rx="3.5" fill="#18181B"/>
+                <path d="M266 254 L292 258 L280 272" fill="none" stroke="#27272A" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M266 254 L292 258 L280 272" fill="none" stroke="#EAE5DC" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 
-                <!-- Front Studio Chair -->
-                <g stroke="#1E1D1A" stroke-width="1.6" stroke-linejoin="round">
+                <g stroke="#27272A" stroke-width="1.5" stroke-linejoin="round">
                   <line x1="215" y1="322" x2="215" y2="392"/>
                   <line x1="264" y1="346" x2="264" y2="416"/>
                   <line x1="292" y1="316" x2="292" y2="380"/>
-                  <polygon points="205,314 252,292 296,314 249,336" fill="#EAE4D7"/>
-                  <polygon points="205,274 252,296 252,338 205,316" fill="#FAF8F3"/>
+                  <polygon points="205,314 252,292 296,314 249,336" fill="#F4F4F5"/>
+                  <polygon points="205,274 252,296 252,338 205,316" fill="#FFFFFF"/>
                 </g>
               </g>
             </svg>
 
-            <!-- Interactive Stage Pills Beneath the Illustration -->
             <div class="scene-stage-pills">
-              <button type="button" class="scene-pill active" data-scene-step="scan">
-                <span class="scene-pill-dot"></span> 1. Live Board Scan
-              </button>
-              <button type="button" class="scene-pill" data-scene-step="tailor">
-                <span class="scene-pill-dot"></span> 2. Tailor Résumé PDF
-              </button>
-              <button type="button" class="scene-pill" data-scene-step="apply">
-                <span class="scene-pill-dot"></span> 3. Auto-Fill &amp; Verify
-              </button>
+              <button type="button" class="scene-pill active" data-scene-step="scan">1. Live scan</button>
+              <button type="button" class="scene-pill" data-scene-step="tailor">2. Tailor résumé</button>
+              <button type="button" class="scene-pill" data-scene-step="apply">3. Fill &amp; verify</button>
             </div>
             <p class="scene-caption" id="sceneCaption">
-              Your AI copilot monitors live company boards and surfaces roles matched to your graduation year &amp; skills.
+              Monitors employer career boards and surfaces roles matched to your graduation year and skills.
             </p>
           </div>
         </div>
       </div>
 
-      <!-- Editorial How It Works Band -->
       <section class="landing-pillars" id="howItWorks">
         <div class="pillar-item">
           <span class="pillar-num">01</span>
-          <h3>Discovers real openings</h3>
-          <p>Filters employer career boards by role, region, and graduation cohort—no stale aggregators.</p>
+          <h3>Verified employer boards</h3>
+          <p>Filters live company openings by role, region, and graduation cohort without stale listings.</p>
         </div>
         <div class="pillar-item">
           <span class="pillar-num">02</span>
-          <h3>Tailors every résumé</h3>
-          <p>Generates a clean job-specific PDF highlighting relevant skills while keeping your source intact.</p>
+          <h3>Job-specific résumés</h3>
+          <p>Builds a tailored PDF per posting highlighting relevant skills while keeping your source file intact.</p>
         </div>
         <div class="pillar-item">
           <span class="pillar-num">03</span>
-          <h3>Systematic chat copilot</h3>
-          <p>Log in to a structured chatbot workspace that runs discovery, tailoring, and review-gated submissions.</p>
+          <h3>Review-gated automation</h3>
+          <p>Fills multi-step ATS forms and pauses before final submission so you approve every answer.</p>
         </div>
       </section>
     </main>
   </section>
 
   <!-- ======================================================================
-       STAGE 2: WELCOME / AUTH SPLIT PAGE (Same clean split layout, Fresh Teal/Alabaster Palette)
+       STAGE 2: WELCOME / AUTH SPLIT PAGE
        ====================================================================== -->
   <section id="viewAuth" class="app-stage stage-auth hidden">
     <div class="auth-ambient-frame">
       <div class="auth-shell">
         <header class="auth-topbar">
           <button type="button" class="auth-brand-btn" id="btnAuthBackLanding">agentflow.</button>
-          <button type="button" class="auth-top-link" id="btnAuthSkipGuest">Direct workspace →</button>
+          <button type="button" class="auth-top-link" id="btnAuthSkipGuest">Continue as guest →</button>
         </header>
 
         <div class="auth-split-grid">
-          <!-- Left Showcase Panel (Fresh Teal-Alabaster / Mint-Obsidian Palette) -->
           <div class="auth-showcase-col">
             <div class="auth-showcase-stage">
               <div class="showcase-prompt-row">
                 <span class="showcase-user-pill" id="showcasePromptText">software engineer internships, bengaluru</span>
               </div>
               <p class="showcase-agent-line">
-                <strong>agentflow.</strong> 3 strong picks for you, out of 148 matched today.
+                <strong>agentflow.</strong> 3 matched roles from 148 openings checked today.
               </p>
 
-              <!-- 3 Layered Preview Cards (Changed Palette: Deep Forest Teal & Warm Ivory) -->
               <div class="showcase-cards-stack">
                 <div class="showcase-card showcase-card-left">
                   <div class="sc-head">
@@ -324,7 +278,7 @@
                     <span class="sc-tag">Hybrid</span>
                     <span class="sc-tag">2028</span>
                   </div>
-                  <p class="sc-desc">Matches your Node.js APIs &amp; database experience...</p>
+                  <p class="sc-desc">Matches your Node.js APIs and database experience.</p>
                   <div class="sc-foot">
                     <span class="sc-fit-soft">Good fit</span>
                   </div>
@@ -334,7 +288,11 @@
                   <div class="sc-head">
                     <span class="sc-logo sc-logo-teal">S</span>
                     <span class="sc-company">Stripe · Bengaluru</span>
-                    <span class="sc-bookmark">🔖</span>
+                    <span class="sc-bookmark" aria-hidden="true">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+                      </svg>
+                    </span>
                   </div>
                   <div class="sc-title">Software Engineer Intern</div>
                   <div class="sc-tags">
@@ -342,7 +300,7 @@
                     <span class="sc-tag sc-tag-teal">Remote</span>
                     <span class="sc-tag sc-tag-amber">94% match</span>
                   </div>
-                  <p class="sc-desc">Tailored résumé highlights your Playwright &amp; full-stack builds.</p>
+                  <p class="sc-desc">Tailored résumé highlights your Playwright and full-stack builds.</p>
                   <div class="sc-foot">
                     <span class="sc-pill-teal">Strong fit</span>
                     <span class="sc-pill-ink">Auto-apply ↗</span>
@@ -358,29 +316,23 @@
                   <div class="sc-tags">
                     <span class="sc-tag">Remote</span>
                   </div>
-                  <p class="sc-desc">Clean React, CSS &amp; tooling alignment...</p>
+                  <p class="sc-desc">Strong alignment across TypeScript and CSS architecture.</p>
                   <div class="sc-foot">
-                    <span class="sc-pill-ink">Open job</span>
+                    <span class="sc-pill-ink">Open role</span>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Right Action / Auth Column -->
           <div class="auth-action-col">
-            <!-- Initial Choice State (Matches Screenshot 2 cleanly) -->
             <div class="auth-choice-pane" id="authChoicePane">
               <h2 class="auth-welcome-title">Welcome to AgentFlow</h2>
-              <p class="auth-welcome-sub">Sign up or log in to open your systematic AI career copilot.</p>
+              <p class="auth-welcome-sub">Sign in or create an account to open your workspace.</p>
 
               <div class="auth-choice-buttons">
-                <button type="button" class="btn-auth-primary" id="btnShowSignup">
-                  Join AgentFlow
-                </button>
-                <button type="button" class="btn-auth-secondary" id="btnShowLogin">
-                  Log in
-                </button>
+                <button type="button" class="btn-auth-primary" id="btnShowSignup">Create account</button>
+                <button type="button" class="btn-auth-secondary" id="btnShowLogin">Sign in</button>
               </div>
 
               <button type="button" class="auth-guest-link" id="btnContinueGuest">
@@ -388,49 +340,48 @@
               </button>
             </div>
 
-            <!-- Inline Sign Up / Log In Form -->
             <div class="auth-form-pane hidden" id="authFormPane">
               <button type="button" class="auth-back-btn" id="btnAuthFormBack">← Back</button>
               <h2 class="auth-form-title" id="authFormTitle">Create your account</h2>
-              <p class="auth-form-sub" id="authFormSub">Personalize your chatbot copilot and ATS profile.</p>
+              <p class="auth-form-sub" id="authFormSub">Set up your profile and job preferences.</p>
 
               <div class="auth-error-banner hidden" id="authErrorBanner"></div>
 
               <form id="authSubmitForm" class="auth-form-fields">
                 <div class="auth-field-group" id="authSignupNameGroup">
-                  <label for="authUserFullName">Full Name</label>
-                  <input type="text" id="authUserFullName" placeholder="e.g. Shivam Vishwakarma" autocomplete="name" />
+                  <label for="authUserFullName">Full name</label>
+                  <input type="text" id="authUserFullName" placeholder="Shivam Vishwakarma" autocomplete="name" />
                 </div>
 
                 <div class="auth-field-group">
-                  <label for="authUserEmail">Email Address</label>
+                  <label for="authUserEmail">Email</label>
                   <input type="email" id="authUserEmail" placeholder="you@example.com" required autocomplete="email" />
                 </div>
 
                 <div class="auth-field-group">
                   <label for="authUserPassword">Password</label>
-                  <input type="password" id="authUserPassword" placeholder="At least 6 characters" required autocomplete="current-password" />
+                  <input type="password" id="authUserPassword" placeholder="Minimum 6 characters" required autocomplete="current-password" />
                 </div>
 
                 <div class="auth-field-row" id="authSignupMetaGroup">
                   <div class="auth-field-group">
-                    <label for="authUserRole">Target Role</label>
+                    <label for="authUserRole">Target role</label>
                     <input type="text" id="authUserRole" placeholder="Software Engineer" />
                   </div>
                   <div class="auth-field-group">
-                    <label for="authUserGradYear">Graduation Year</label>
+                    <label for="authUserGradYear">Graduation year</label>
                     <input type="number" id="authUserGradYear" min="2000" max="2099" placeholder="2028" />
                   </div>
                 </div>
 
                 <button type="submit" class="btn-auth-primary" id="btnAuthSubmit">
-                  Create Account &amp; Open Chat →
+                  Create account
                 </button>
               </form>
 
               <div class="auth-switch-row">
                 <span id="authSwitchPrompt">Already have an account?</span>
-                <button type="button" class="auth-switch-btn" id="btnToggleAuthMode">Log in</button>
+                <button type="button" class="auth-switch-btn" id="btnToggleAuthMode">Sign in</button>
               </div>
             </div>
           </div>
@@ -440,212 +391,206 @@
   </section>
 
   <!-- ======================================================================
-       STAGE 3: SYSTEMATIC CHATBOT + AGENT WORKSPACE (Post-Login Dashboard)
+       STAGE 3: POST-LOGIN PROFESSIONAL WORKSPACE
        ====================================================================== -->
   <section id="viewWorkspace" class="app-stage stage-workspace hidden">
     <div class="workspace-shell">
 
-      <!-- Left Systematic Sidebar Rail -->
+      <!-- Left Navigation Rail -->
       <aside class="ws-sidebar" id="wsSidebar">
         <div class="ws-sidebar-top">
           <div class="ws-brand-row">
             <button type="button" class="af-brand af-brand-compact" id="btnWorkspaceToLanding" title="Back to Landing">
-              <span class="af-logo-mark sm">
-                <span class="logo-dot"></span>
-                <span class="logo-dot"></span>
-                <span class="logo-dot"></span>
+              <span class="af-logo-mark sm" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                  <circle cx="6" cy="12" r="2.2"/>
+                  <circle cx="12" cy="12" r="2.2"/>
+                  <circle cx="18" cy="12" r="2.2"/>
+                </svg>
               </span>
               <span class="af-brand-name">AgentFlow</span>
             </button>
-            <span class="ws-version-chip">Copilot</span>
           </div>
 
-          <!-- Logged-in User Card -->
           <div class="ws-user-card">
             <div class="user-avatar" id="avatarLetter">S</div>
             <div class="ws-user-meta">
-              <div class="user-name" id="quickName">Guest Candidate</div>
+              <div class="user-name" id="quickName">Guest</div>
               <div class="user-role" id="quickRole">Fresher (0-1 YOE)</div>
             </div>
-            <button type="button" class="ws-logout-btn" id="btnLogout" title="Sign Out">↪</button>
+            <button type="button" class="ws-logout-btn" id="btnLogout" title="Sign out">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+              </svg>
+            </button>
           </div>
 
-          <!-- Primary Navigation Tabs -->
           <nav class="nav-menu ws-nav-menu" id="mainNavMenu">
             <button class="nav-item active" data-tab="tab-chat">
-              <span class="nav-ico">💬</span>
-              <span>Assistant Chat</span>
+              <svg class="nav-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span>Assistant</span>
             </button>
             <button class="nav-item" data-tab="tab-apply">
-              <span class="nav-ico">⚡</span>
-              <span>Target Apply</span>
+              <svg class="nav-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <span>Applications</span>
             </button>
             <button class="nav-item" data-tab="tab-matcher">
-              <span class="nav-ico">📡</span>
-              <span>Job Radar</span>
+              <svg class="nav-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <span>Job Search</span>
             </button>
             <button class="nav-item" data-tab="tab-resume">
-              <span class="nav-ico">📄</span>
-              <span>Resume Vault</span>
+              <svg class="nav-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span>Résumés</span>
             </button>
             <button class="nav-item" data-tab="tab-profile">
-              <span class="nav-ico">👤</span>
-              <span>Profile &amp; Fallbacks</span>
+              <svg class="nav-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span>Profile</span>
             </button>
             <button class="nav-item" data-tab="tab-apikeys">
-              <span class="nav-ico">🔑</span>
-              <span>API Key Pool</span>
+              <svg class="nav-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+              <span>API Keys</span>
             </button>
           </nav>
         </div>
 
-        <!-- Bottom System Telemetry -->
         <div class="ws-sidebar-footer">
           <div class="agent-live-pill hidden" id="headerLiveActivity">
             <span class="status-dot dot-pulse"></span>
-            <span id="headerLiveText">Agent Working...</span>
+            <span id="headerLiveText">Running...</span>
           </div>
-          <div class="ws-telemetry-row">
-            <div class="api-pill" id="apiPoolPill">
-              <span class="status-dot dot-active"></span>
-              <span id="apiPoolStatus">API Pool: 0 Keys</span>
-            </div>
+          <div class="api-pill" id="apiPoolPill">
+            <span class="status-dot dot-active"></span>
+            <span id="apiPoolStatus">API Pool: 0 Keys</span>
           </div>
-          <div class="ws-telemetry-row">
-            <div class="mode-pill" id="currentModeBadge">🛡️ Verification Mode</div>
-          </div>
+          <div class="mode-pill" id="currentModeBadge">Review mode</div>
         </div>
       </aside>
 
-      <!-- Main Workspace Content Area -->
+      <!-- Main Workspace -->
       <div class="ws-main">
-        <!-- Mobile Top Bar -->
         <div class="ws-mobile-bar">
-          <button type="button" class="ws-mobile-menu-btn" id="btnToggleMobileSidebar">☰ Menu</button>
+          <button type="button" class="ws-mobile-menu-btn" id="btnToggleMobileSidebar">Menu</button>
           <span class="af-brand-name">AgentFlow</span>
-          <button type="button" class="ws-mobile-inspector-btn" id="btnMobileInspector">Inspector</button>
+          <button type="button" class="ws-mobile-inspector-btn" id="btnMobileInspector">Details</button>
         </div>
 
         <main class="main-container ws-container">
 
-          <!-- ================= TAB 0 (DEFAULT POST-LOGIN): SYSTEMATIC CHATBOT WINDOW ================= -->
+          <!-- ================= TAB 0: ASSISTANT CHAT ================= -->
           <section class="tab-panel active" id="tab-chat">
-            <div class="chat-workspace-grid" id="chatWorkspaceGrid">
+            <div class="chat-workspace-grid inspector-collapsed" id="chatWorkspaceGrid">
 
-              <!-- Center Systematic Chatbot Window -->
               <div class="chat-window-shell">
-                <!-- Systematic Chat Header -->
                 <div class="chat-topbar">
                   <div class="chat-topbar-left">
-                    <div class="chat-agent-badge">
-                      <span class="chat-agent-orb"></span>
-                    </div>
-                    <div>
-                      <div class="chat-title-row">
-                        <h2>AgentFlow Copilot</h2>
-                        <span class="chat-status-tag" id="chatSystemStatusTag">Ready</span>
-                      </div>
-                      <p class="chat-subtitle">Systematic job discovery · Résumé tailoring · Autonomous ATS execution</p>
+                    <div class="chat-title-row">
+                      <h2>Assistant</h2>
+                      <span class="chat-status-tag" id="chatSystemStatusTag">Ready</span>
                     </div>
                   </div>
                   <div class="chat-topbar-right">
-                    <span class="chat-context-chip" id="chatResumeChip">📄 No resume</span>
-                    <span class="chat-context-chip" id="chatCohortChip">🎓 Class N/A</span>
-                    <button type="button" class="btn-chat-subtle" id="btnClearChat" title="Start fresh conversation">New Chat</button>
-                    <button type="button" class="btn-chat-subtle" id="btnToggleInspector" title="Show/Hide Live Inspector">Inspector</button>
+                    <button type="button" class="btn-chat-subtle" id="btnClearChat">New chat</button>
+                    <button type="button" class="btn-chat-subtle" id="btnToggleInspector">Details</button>
                   </div>
                 </div>
 
-                <!-- Scrollable Chat Stream -->
                 <div class="chat-messages" id="chatMessages">
-                  <!-- Systematic Welcome Block -->
                   <div class="chat-welcome-block" id="chatWelcomeBlock">
-                    <div class="chat-welcome-badge">SYSTEMATIC CAREER WORKSPACE</div>
-                    <h3 id="chatWelcomeHeading">Good evening — what should we tackle first?</h3>
-                    <p>Ask me to scan live employer boards, paste a job link to tailor your résumé and fill forms, or audit your profile readiness.</p>
+                    <h3 id="chatWelcomeHeading">How can I help with your job search?</h3>
+                    <p>Search verified openings, check profile readiness, or paste a job URL to start an application.</p>
 
                     <div class="chat-quick-grid">
                       <button type="button" class="chat-quick-card" data-chat-prompt="Find matching software engineer jobs for my profile">
-                        <span class="cqc-icon">🔍</span>
+                        <span class="cqc-icon" aria-hidden="true">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        </span>
                         <div class="cqc-body">
-                          <strong>Find Matching Jobs</strong>
-                          <span>Scan live boards filtered by role, region &amp; cohort</span>
+                          <strong>Find matching roles</strong>
+                          <span>Scan live boards filtered by role and region</span>
                         </div>
                       </button>
                       <button type="button" class="chat-quick-card" data-chat-prompt="Check my profile and resume readiness">
-                        <span class="cqc-icon">📋</span>
+                        <span class="cqc-icon" aria-hidden="true">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                        </span>
                         <div class="cqc-body">
-                          <strong>Audit Readiness</strong>
-                          <span>Verify résumé, DOB, credentials &amp; API pool</span>
+                          <strong>Check readiness</strong>
+                          <span>Verify résumé, profile details, and API keys</span>
                         </div>
                       </button>
                       <button type="button" class="chat-quick-card" data-focus-composer="https://">
-                        <span class="cqc-icon">⚡</span>
+                        <span class="cqc-icon" aria-hidden="true">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                        </span>
                         <div class="cqc-body">
-                          <strong>Launch ATS Auto-Apply</strong>
-                          <span>Paste any job URL to tailor PDF &amp; fill forms</span>
+                          <strong>Apply via job URL</strong>
+                          <span>Tailor your résumé and prefill ATS forms</span>
                         </div>
                       </button>
                       <button type="button" class="chat-quick-card" data-chat-prompt="Draft a concise 'Why do you want to work here?' answer based on my skills">
-                        <span class="cqc-icon">✍️</span>
+                        <span class="cqc-icon" aria-hidden="true">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                        </span>
                         <div class="cqc-body">
-                          <strong>Draft Screener Answer</strong>
-                          <span>Generate tailored responses from your projects</span>
+                          <strong>Draft screener answer</strong>
+                          <span>Write tailored responses from your projects</span>
                         </div>
                       </button>
                     </div>
                   </div>
                 </div>
 
-                <!-- Live In-Chat Application Banner (Auto-appears when an application is active/paused/completed) -->
+                <!-- Live In-Chat Application Banner -->
                 <div class="chat-live-banner hidden" id="chatLiveBanner">
                   <div class="clb-left">
                     <span class="status-dot dot-pulse" id="clbDot"></span>
                     <div>
-                      <div class="clb-title" id="clbTitle">Agent Running...</div>
+                      <div class="clb-title" id="clbTitle">Running...</div>
                       <div class="clb-detail" id="clbDetail">Preparing execution...</div>
                     </div>
                   </div>
                   <div class="clb-actions">
                     <button type="button" class="btn-clb-action hidden" id="clbReviewBtn">Review &amp; Approve</button>
                     <button type="button" class="btn-clb-action hidden" id="clbAuthBtn">Provide Auth</button>
-                    <button type="button" class="btn-clb-link" id="clbOpenConsoleBtn">Full Monitor →</button>
+                    <button type="button" class="btn-clb-link" id="clbOpenConsoleBtn">View details →</button>
                   </div>
                 </div>
 
-                <!-- Systematic Bottom Composer -->
+                <!-- Bottom Composer -->
                 <div class="chat-composer-wrap">
-                  <div class="chat-pill-shortcuts">
-                    <button type="button" class="chat-shortcut-chip" data-chat-prompt="Find matching software engineer internships">🔍 Find jobs</button>
-                    <button type="button" class="chat-shortcut-chip" data-chat-prompt="Check my readiness checklist">📋 Readiness</button>
-                    <button type="button" class="chat-shortcut-chip" id="btnChatUploadResume">📄 Upload résumé</button>
-                    <button type="button" class="chat-shortcut-chip" data-open-tab="tab-apply">📡 Live Console</button>
+                  <div class="composer-quick-menu hidden" id="composerQuickMenu">
+                    <button type="button" class="cqm-item" id="btnChatUploadResume">Upload résumé (PDF)</button>
+                    <button type="button" class="cqm-item" data-chat-prompt="Find matching software engineer internships">Find matching jobs</button>
+                    <button type="button" class="cqm-item" data-chat-prompt="Check my readiness checklist">Check readiness</button>
+                    <button type="button" class="cqm-item" data-open-tab="tab-apply">Open Applications console</button>
                   </div>
 
                   <form id="chatComposerForm" class="chat-composer-box">
-                    <button type="button" class="composer-plus-btn" id="btnComposerAddResume" title="Upload Resume PDF">+</button>
-                    <textarea id="chatInput" rows="1" placeholder="Ask to find jobs, check readiness, or paste a job URL..." autocomplete="off"></textarea>
+                    <button type="button" class="composer-plus-btn" id="btnComposerMenuToggle" title="Actions">+</button>
+                    <textarea id="chatInput" rows="1" placeholder="Ask a question, search roles, or paste a job URL..." autocomplete="off"></textarea>
                     <div class="composer-right-controls">
-                      <select id="chatModeSelect" class="composer-mode-select" title="Application Execution Mode">
-                        <option value="review">🛡️ Review</option>
-                        <option value="auto">⚡ Auto-Pilot</option>
+                      <select id="chatModeSelect" class="composer-mode-select" title="Execution mode">
+                        <option value="review">Review mode</option>
+                        <option value="auto">Auto-submit</option>
                       </select>
-                      <button type="submit" class="composer-send-btn" id="btnChatSend" title="Send message">↑</button>
+                      <button type="submit" class="composer-send-btn" id="btnChatSend" title="Send">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+                      </button>
                     </div>
                   </form>
                 </div>
               </div>
 
-              <!-- Right Systematic Live Inspector Drawer -->
+              <!-- Collapsible Right Context Drawer -->
               <aside class="chat-inspector" id="chatInspector">
                 <div class="inspector-section">
                   <div class="inspector-head">
-                    <span>LIVE AGENT STATUS</span>
+                    <span>SESSION STATUS</span>
                     <span class="badge" id="inspectorStatusBadge">IDLE</span>
                   </div>
                   <div class="inspector-status-card">
-                    <div class="inspector-action-title" id="inspectorActionTitle">Agent Ready</div>
-                    <p class="inspector-action-detail" id="inspectorActionDetail">Launch an application from chat or Target Apply to watch live steps here.</p>
+                    <div class="inspector-action-title" id="inspectorActionTitle">Ready</div>
+                    <p class="inspector-action-detail" id="inspectorActionDetail">Launch an application from chat or Applications to track progress.</p>
                     <div class="inspector-mini-progress">
                       <div class="inspector-mini-bar" id="inspectorProgressBar" style="width:0%"></div>
                     </div>
@@ -656,17 +601,17 @@
                       <span class="isp" data-step="4">Verify</span>
                       <span class="isp" data-step="5">Submit</span>
                     </div>
-                    <button type="button" class="btn-inspector-open" data-open-tab="tab-apply">Open Full Engine Monitor →</button>
+                    <button type="button" class="btn-inspector-open" data-open-tab="tab-apply">Open Applications console →</button>
                   </div>
                 </div>
 
                 <div class="inspector-section">
                   <div class="inspector-head">
-                    <span>ACTIVE CONTEXT</span>
+                    <span>PROFILE CONTEXT</span>
                     <button type="button" class="inspector-edit-link" data-open-tab="tab-profile">Edit</button>
                   </div>
                   <div class="inspector-context-list">
-                    <div class="icl-row"><span>Resume</span><strong id="inspectorResumeName">None</strong></div>
+                    <div class="icl-row"><span>Résumé</span><strong id="inspectorResumeName">None</strong></div>
                     <div class="icl-row"><span>Role</span><strong id="inspectorTargetRole">Software Engineer</strong></div>
                     <div class="icl-row"><span>Region</span><strong id="inspectorRegion">Flexible</strong></div>
                     <div class="icl-row"><span>Cohort</span><strong id="inspectorGradYear">Not set</strong></div>
@@ -676,11 +621,11 @@
 
                 <div class="inspector-section">
                   <div class="inspector-head">
-                    <span>LATEST PROOF</span>
+                    <span>LATEST SNAPSHOT</span>
                     <button type="button" class="inspector-edit-link" data-open-tab="tab-apply">Gallery</button>
                   </div>
                   <div class="inspector-proof-box" id="inspectorProofBox">
-                    <span class="inspector-proof-empty">No execution snapshots yet.</span>
+                    <span class="inspector-proof-empty">No snapshots captured yet.</span>
                   </div>
                 </div>
               </aside>
@@ -688,60 +633,57 @@
             </div>
           </section>
 
-          <!-- ================= TAB 1: TARGET APPLICATION CONSOLE ================= -->
+          <!-- ================= TAB 1: APPLICATIONS CONSOLE ================= -->
           <section class="tab-panel" id="tab-apply">
             <div class="panel-header">
-              <h2>Target Application Console</h2>
-              <p>Paste a job posting or career portal URL to tailor your résumé and launch the autonomous ATS browser agent.</p>
+              <h2>Applications</h2>
+              <p>Paste a job posting URL to tailor your résumé and run the automated form filler.</p>
             </div>
 
-            <!-- Target Apply Form Card -->
-            <div class="card glass-card hero-capsule-card" style="margin-bottom: 1.5rem;">
+            <div class="card glass-card hero-capsule-card" style="margin-bottom: 1.25rem;">
               <form id="applyForm">
                 <div class="capsule-input-container">
                   <input
                     type="url"
                     id="targetJobUrl"
                     class="capsule-input"
-                    placeholder="Paste job posting URL or company career portal..."
+                    placeholder="Paste job posting URL or career portal link..."
                     required
                     autocomplete="off"
                   />
                 </div>
 
-                <div class="capsule-details-row show" id="capsuleDetailsRow">
+                <div class="capsule-details-row" id="capsuleDetailsRow">
                   <div class="capsule-field">
-                    <input type="text" id="targetCompanyName" class="capsule-sub-input" placeholder="Company Name (e.g. Rakuten, Stripe)" />
+                    <input type="text" id="targetCompanyName" class="capsule-sub-input" placeholder="Company name" />
                   </div>
                   <div class="capsule-field">
-                    <input type="text" id="targetJobTitle" class="capsule-sub-input" placeholder="Target Role (e.g. Software Engineer - Fresher)" />
+                    <input type="text" id="targetJobTitle" class="capsule-sub-input" placeholder="Role title" />
                   </div>
                 </div>
 
                 <details class="override-details">
                   <summary>Job description for résumé tailoring</summary>
-                  <label for="jobDescription">Posting text (filled when you select a discovery result)</label>
-                  <textarea id="jobDescription" rows="5" maxlength="60000" placeholder="Paste the description if the portal only shows an application form"></textarea>
+                  <label for="jobDescription">Posting text (auto-filled when selecting a search result)</label>
+                  <textarea id="jobDescription" rows="5" maxlength="60000" placeholder="Paste the job description if the portal only displays an application form"></textarea>
                 </details>
 
                 <div class="capsule-toolbar">
                   <div class="capsule-tools-left">
-                    <button type="button" class="capsule-icon-btn" id="btnCapsuleAddResume" title="Upload Resume PDF">
-                      <span>+</span>
-                    </button>
-                    <button type="button" class="capsule-icon-btn" id="btnCapsuleToggleDetails" title="Toggle Company &amp; Role inputs">
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <button type="button" class="capsule-icon-btn" id="btnCapsuleAddResume" title="Upload résumé PDF">+</button>
+                    <button type="button" class="capsule-icon-btn" id="btnCapsuleToggleDetails" title="Company and role details">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
                       </svg>
                     </button>
-                    <span class="capsule-meta-tag" id="capsuleResumeBadge">Resume: Active</span>
+                    <span class="capsule-meta-tag" id="capsuleResumeBadge">Résumé: Active</span>
                   </div>
 
                   <div class="capsule-tools-right">
                     <div class="capsule-mode-selector">
                       <select id="capsuleModeSelect" class="capsule-select">
-                        <option value="review" selected>Review &amp; Verify Mode ⌵</option>
-                        <option value="auto">Full Auto-Pilot ⌵</option>
+                        <option value="review" selected>Review before submit</option>
+                        <option value="auto">Auto-submit</option>
                       </select>
                       <div style="display:none;">
                         <label class="mode-card selected" id="modeCardReview">
@@ -753,7 +695,7 @@
                       </div>
                     </div>
 
-                    <button type="submit" class="capsule-action-circle" id="startApplyBtn" title="Launch Application Agent">
+                    <button type="submit" class="capsule-action-circle" id="startApplyBtn" title="Start application">
                       <span class="action-arrow">→</span>
                     </button>
                   </div>
@@ -761,99 +703,72 @@
               </form>
             </div>
 
-            <!-- LIVE EXECUTION WORKSPACE -->
             <div class="live-workspace-section">
               <div class="card glass-card workspace-card">
                 <div class="card-header-row">
                   <div class="card-header-left">
-                    <span class="section-icon">📡</span>
-                    <h3>Live Application Engine Monitor</h3>
+                    <h3>Execution monitor</h3>
                   </div>
                   <div class="card-header-right">
                     <div class="session-controls" id="sessionControls">
-                      <button type="button" class="btn-ctrl btn-pause hidden" id="btnPauseSession" title="Pause Active Application">
-                        <span>⏸️ Pause</span>
-                      </button>
-                      <button type="button" class="btn-ctrl btn-resume hidden" id="btnResumeSession" title="Resume Application">
-                        <span>▶️ Resume</span>
-                      </button>
-                      <button type="button" class="btn-ctrl btn-cancel hidden" id="btnCancelSession" title="Stop &amp; Cancel Application">
-                        <span>⏹️ Cancel</span>
-                      </button>
-                      <button type="button" class="btn-ctrl btn-secondary" id="btnHeaderResetSession" title="Clear Cookies &amp; Reset Stale Portal Session">
-                        <span>🧹 Reset Session</span>
-                      </button>
+                      <button type="button" class="btn-ctrl btn-pause hidden" id="btnPauseSession">Pause</button>
+                      <button type="button" class="btn-ctrl btn-resume hidden" id="btnResumeSession">Resume</button>
+                      <button type="button" class="btn-ctrl btn-cancel hidden" id="btnCancelSession">Cancel</button>
+                      <button type="button" class="btn-ctrl btn-secondary" id="btnHeaderResetSession">Reset browser session</button>
                     </div>
                     <span class="badge" id="sessionStatusBadge">IDLE</span>
                   </div>
                 </div>
 
-                <!-- Hero Radar Status Card -->
                 <div class="agent-hero-card" id="agentHeroCard">
                   <div class="hero-radar-icon">
                     <div class="radar-pulse" id="radarPulseEffect"></div>
-                    <span class="radar-emoji" id="heroRadarEmoji">🤖</span>
+                    <span class="radar-emoji" id="heroRadarEmoji">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h.01M15 9h.01M9 15h6"/></svg>
+                    </span>
                   </div>
                   <div class="hero-details">
                     <div class="hero-tags">
                       <span class="hero-tag tag-primary" id="heroActionChip">STATUS: IDLE</span>
-                      <span class="hero-tag tag-muted" id="heroPlatformChip">Platform: Auto-Detect</span>
+                      <span class="hero-tag tag-muted" id="heroPlatformChip">Platform: Auto-detect</span>
                       <span class="hero-tag tag-muted" id="heroStepChip">Step 0/0</span>
                     </div>
-                    <h3 class="hero-action-title" id="heroActionTitle">Agent Ready</h3>
-                    <p class="hero-action-detail" id="heroActionDetail">Paste any company job posting or career portal URL above and click "→" to launch autonomous form filling.</p>
+                    <h3 class="hero-action-title" id="heroActionTitle">Ready</h3>
+                    <p class="hero-action-detail" id="heroActionDetail">Paste a job posting URL above to start.</p>
                   </div>
                 </div>
 
-                <!-- 5-Step Execution Pipeline -->
                 <div class="pipeline-stepper" id="pipelineStepper">
-                  <div class="pipe-step step-idle" id="pipeStep1">
-                    <div class="pipe-circle">1</div>
-                    <div class="pipe-text">Connect</div>
-                  </div>
+                  <div class="pipe-step step-idle" id="pipeStep1"><div class="pipe-circle">1</div><div class="pipe-text">Connect</div></div>
                   <div class="pipe-line" id="pipeLine1"></div>
-                  <div class="pipe-step step-idle" id="pipeStep2">
-                    <div class="pipe-circle">2</div>
-                    <div class="pipe-text">Analyze</div>
-                  </div>
+                  <div class="pipe-step step-idle" id="pipeStep2"><div class="pipe-circle">2</div><div class="pipe-text">Analyze</div></div>
                   <div class="pipe-line" id="pipeLine2"></div>
-                  <div class="pipe-step step-idle" id="pipeStep3">
-                    <div class="pipe-circle">3</div>
-                    <div class="pipe-text">Fill &amp; AI</div>
-                  </div>
+                  <div class="pipe-step step-idle" id="pipeStep3"><div class="pipe-circle">3</div><div class="pipe-text">Fill</div></div>
                   <div class="pipe-line" id="pipeLine3"></div>
-                  <div class="pipe-step step-idle" id="pipeStep4">
-                    <div class="pipe-circle">4</div>
-                    <div class="pipe-text">Verify</div>
-                  </div>
+                  <div class="pipe-step step-idle" id="pipeStep4"><div class="pipe-circle">4</div><div class="pipe-text">Verify</div></div>
                   <div class="pipe-line" id="pipeLine4"></div>
-                  <div class="pipe-step step-idle" id="pipeStep5">
-                    <div class="pipe-circle">5</div>
-                    <div class="pipe-text">Submit</div>
-                  </div>
+                  <div class="pipe-step step-idle" id="pipeStep5"><div class="pipe-circle">5</div><div class="pipe-text">Submit</div></div>
                 </div>
 
-                <!-- Workday / ATS Authentication Gateway Card -->
                 <div class="auth-gate-card hidden" id="authGateCard">
                   <div class="auth-gate-header">
-                    <span class="auth-gate-icon">🔐</span>
                     <div class="auth-gate-title-wrap">
-                      <h4 id="authGateTitle">Workday / Portal Authentication Required</h4>
-                      <p id="authGateDesc">The employer portal requires you to create an account or verify credentials to proceed.</p>
+                      <h4 id="authGateTitle">Portal authentication required</h4>
+                      <p id="authGateDesc">Sign in or create an account on the employer portal to proceed.</p>
                     </div>
                   </div>
 
                   <div class="auth-gate-form" id="authGateFormSection">
                     <div class="auth-form-row">
                       <div class="auth-form-field">
-                        <label for="authEmailInput">Account Login Email</label>
+                        <label for="authEmailInput">Account login email</label>
                         <input type="email" id="authEmailInput" class="form-control form-control-sm" value="" />
                       </div>
                       <div class="auth-form-field">
-                        <label for="authPasswordInput">Account Password <span class="text-muted">(Min 8 chars, 1 uppercase, 1 number)</span></label>
+                        <label for="authPasswordInput">Password</label>
                         <div class="password-input-wrap">
-                          <input type="password" id="authPasswordInput" class="form-control form-control-sm" placeholder="Enter password (e.g. Shivam#2028)" />
-                          <button type="button" class="btn-toggle-eye" id="btnToggleAuthPass" title="Show/Hide Password">👁️</button>
+                          <input type="password" id="authPasswordInput" class="form-control form-control-sm" placeholder="Enter password" />
+                          <button type="button" class="btn-toggle-eye" id="btnToggleAuthPass">Show</button>
                         </div>
                       </div>
                     </div>
@@ -864,226 +779,200 @@
                       </label>
                     </div>
                     <div class="auth-gate-actions">
-                      <button type="button" class="btn btn-primary btn-sm" id="btnSubmitAuthCredentials">
-                        🚀 Create Account &amp; Proceed Application
-                      </button>
-                      <button type="button" class="btn btn-secondary btn-sm" id="btnSignInInstead">
-                        🔑 Sign In With This Password
-                      </button>
+                      <button type="button" class="btn btn-primary btn-sm" id="btnSubmitAuthCredentials">Create account &amp; continue</button>
+                      <button type="button" class="btn btn-secondary btn-sm" id="btnSignInInstead">Sign in with password</button>
                     </div>
                   </div>
 
                   <div class="auth-gate-verify hidden" id="authGateVerifySection">
                     <div class="auth-gate-actions">
-                      <button type="button" class="btn btn-primary btn-sm" id="btnResumeAuth">
-                        ✅ I've Completed Sign-In / Verified Code - Continue
-                      </button>
+                      <button type="button" class="btn btn-primary btn-sm" id="btnResumeAuth">Continue application</button>
                     </div>
                   </div>
                 </div>
 
-                <!-- Error Diagnostic Box -->
                 <div class="error-diag-card hidden" id="errorDiagnosticCard">
                   <div class="error-diag-header">
-                    <span class="error-diag-icon">🚨</span>
                     <div class="error-diag-titles">
-                      <h4 id="errorDiagTitle">Application Process Interrupted</h4>
+                      <h4 id="errorDiagTitle">Application interrupted</h4>
                       <span class="error-diag-code" id="errorDiagCode">ERROR</span>
                     </div>
                   </div>
                   <p class="error-diag-message" id="errorDiagMessage"></p>
                   <div class="error-diag-solution">
-                    <strong>💡 Recommended Fix:</strong>
-                    <span id="errorDiagSuggestion">Please verify the URL or try another company portal.</span>
+                    <strong>Suggested fix:</strong>
+                    <span id="errorDiagSuggestion">Verify the URL or try resetting the session.</span>
                   </div>
                   <div class="error-diag-actions">
-                    <button type="button" class="btn btn-secondary btn-sm" id="btnRetryApplication">🔄 Retry Application</button>
-                    <button type="button" class="btn btn-warning btn-sm" id="btnDiagResetSession">🧹 Reset Cookies &amp; Session</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="btnRetryApplication">Retry</button>
+                    <button type="button" class="btn btn-warning btn-sm" id="btnDiagResetSession">Reset session</button>
                     <button type="button" class="btn btn-secondary btn-sm" id="btnDismissError">Dismiss</button>
                   </div>
                 </div>
 
-                <!-- Progress Bar -->
                 <div class="progress-bar-container">
                   <div class="progress-bar-fill" id="sessionProgressBar" style="width: 0%"></div>
                 </div>
 
-                <!-- Terminal Logs Header & Timeline -->
-                <div class="terminal-logs-header">
-                  <span class="terminal-title">LIVE EXECUTION TIMELINE</span>
-                  <span class="terminal-count" id="terminalLogCount">0 events</span>
-                </div>
-
-                <div class="terminal-logs" id="terminalLogs">
-                  <div class="log-entry log-info"><span class="log-chip chip-info">INFO</span> [Agent System] Ready. Enter a job URL above to start.</div>
-                </div>
+                <details class="collapsible-panel" id="logsCollapsible">
+                  <summary class="collapsible-summary">
+                    <span class="terminal-title">EXECUTION LOGS</span>
+                    <span class="terminal-count" id="terminalLogCount">0 events</span>
+                  </summary>
+                  <div class="terminal-logs" id="terminalLogs" style="margin-top: 0.65rem;">
+                    <div class="log-entry log-info"><span class="log-chip chip-info">INFO</span> Ready. Enter a job URL above to start.</div>
+                  </div>
+                </details>
               </div>
 
               <!-- Verification Modal / Review Card -->
               <div class="review-card glass-card hidden" id="reviewContainer">
-                <a id="tailoredResumeLink" target="_blank" rel="noopener" hidden>Preview the résumé for this job</a>
+                <a id="tailoredResumeLink" target="_blank" rel="noopener" hidden>Preview tailored résumé PDF</a>
                 <div class="review-header">
                   <div>
-                    <span class="badge badge-warning">VERIFICATION REQUIRED</span>
-                    <h3>Review Fields Filled by Agent</h3>
-                    <p>The agent has navigated to the final submission page. Review the filled data below and approve submission.</p>
+                    <span class="badge badge-warning">REVIEW REQUIRED</span>
+                    <h3>Review filled fields</h3>
+                    <p>Verify the answers below before approving final submission.</p>
                   </div>
-                  <button class="btn btn-success btn-lg" id="approveSubmitBtn">
-                    ✅ Approve &amp; Final Submit
-                  </button>
+                  <button class="btn btn-success btn-lg" id="approveSubmitBtn">Approve &amp; submit</button>
                 </div>
 
                 <div class="review-content-grid">
                   <div class="fields-review-table-container">
-                    <h4>Filled Form Answers &amp; Screener Questions</h4>
+                    <h4>Filled fields &amp; answers</h4>
                     <div id="filledFieldsList" class="fields-list"></div>
                   </div>
 
                   <div class="screenshot-preview-container">
-                    <h4>Form Visual Proof (Screenshot)</h4>
+                    <h4>Page snapshot</h4>
                     <div class="screenshot-box" id="screenshotBox">
-                      <img id="reviewScreenshotImg" src="" alt="Application Screenshot Preview">
+                      <img id="reviewScreenshotImg" src="" alt="Application preview">
                     </div>
                   </div>
                 </div>
               </div>
 
-              <!-- Visual Proof Snapshots & Execution Gallery Card -->
-              <div class="card glass-card workspace-card snapshots-gallery-card" id="proofGallerySection">
-                <div class="card-header-row">
+              <!-- Collapsible Visual Snapshots Gallery -->
+              <details class="card glass-card workspace-card snapshots-gallery-card collapsible-gallery" id="proofGallerySection">
+                <summary class="card-header-row collapsible-gallery-summary">
                   <div class="card-header-left">
-                    <span class="section-icon">📸</span>
                     <div>
-                      <h3>Visual Execution Snapshots &amp; Proof Gallery</h3>
-                      <p class="section-subtitle">Real-time verification snapshots captured only when the agent performs meaningful form actions</p>
+                      <h3>Verification snapshots</h3>
+                      <p class="section-subtitle">Click to view captured form screenshots</p>
                     </div>
                   </div>
                   <div class="gallery-header-actions">
-                    <span class="badge badge-accent" id="snapshotCountBadge">0 Snapshots</span>
-                    <button type="button" class="btn btn-secondary btn-sm btn-purge" id="btnPurgeScreenshots" title="Clean Storage &amp; Purge All Snapshots">
-                      <span>🗑️ Clean Storage</span>
-                    </button>
+                    <span class="badge badge-accent" id="snapshotCountBadge">0 snapshots</span>
+                    <button type="button" class="btn btn-secondary btn-sm btn-purge" id="btnPurgeScreenshots">Clear storage</button>
                   </div>
-                </div>
+                </summary>
 
-                <div class="snapshots-grid" id="proofSnapshotsGrid"></div>
+                <div class="snapshots-grid" id="proofSnapshotsGrid" style="margin-top: 1rem;"></div>
 
                 <div class="snapshots-empty-state" id="proofSnapshotsEmpty">
-                  <div class="empty-icon">🖼️</div>
-                  <h4>No Proof Snapshots Captured Yet</h4>
-                  <p>Snapshots are captured automatically whenever the agent fills input fields, answers screener questions with AI, authenticates Workday portals, or reaches final review.</p>
+                  <h4>No snapshots captured yet</h4>
+                  <p>Screenshots are saved when the agent fills forms, pauses for authentication, or reaches review.</p>
                 </div>
-              </div>
+              </details>
             </div>
           </section>
 
-          <!-- ================= TAB 2: AUTONOMOUS JOB DISCOVERY RADAR ================= -->
+          <!-- ================= TAB 2: JOB SEARCH ================= -->
           <section class="tab-panel" id="tab-matcher">
             <div class="panel-header">
-              <h2>Autonomous Job Discovery Radar</h2>
-              <p>Search published employer openings using your target role, region and graduation year.</p>
+              <h2>Job Search</h2>
+              <p>Search published employer openings filtered by target role, region, and graduation year.</p>
             </div>
 
             <div class="card glass-card" style="margin-bottom: 2rem;">
-              <div class="card-title">
-                <span class="icon">📡</span> Search employer boards
-              </div>
+              <div class="card-title">Search employer boards</div>
               <div class="form-row">
                 <div class="form-group flex-2">
-                  <label for="radarRoleQuery">Target Role / Keywords</label>
-                  <input type="text" id="radarRoleQuery" placeholder="Software Engineer (Fresher / 0-1 YOE)">
+                  <label for="radarRoleQuery">Role or keywords</label>
+                  <input type="text" id="radarRoleQuery" placeholder="Software Engineer">
                 </div>
                 <div class="form-group flex-1">
                   <label for="radarLocationQuery">Location</label>
-                  <input type="text" id="radarLocationQuery" placeholder="City or country, e.g. Bengaluru">
+                  <input type="text" id="radarLocationQuery" placeholder="City or region, e.g. Bengaluru">
                 </div>
                 <div class="form-group flex-btn">
-                  <button type="button" class="btn btn-primary" id="btnDiscoverIndiaCompanies">
-                    <span>⚡ Find matching jobs</span>
-                  </button>
+                  <button type="button" class="btn btn-primary" id="btnDiscoverIndiaCompanies">Find matching jobs</button>
                 </div>
               </div>
 
               <div class="radar-companies-grid" id="discoveredCompaniesGrid"></div>
 
-              <details class="override-details" style="margin-top: 1.5rem;">
-                <summary>Want to scan a specific custom career portal URL instead?</summary>
+              <details class="override-details" style="margin-top: 1.25rem;">
+                <summary>Scan a custom career portal URL instead</summary>
                 <form id="matcherForm" class="matcher-form" style="margin-top: 1rem;">
                   <div class="form-row">
                     <div class="form-group flex-2">
-                      <label for="matcherCareersUrl">Specific Career Portal URL</label>
-                      <input type="url" id="matcherCareersUrl" placeholder="https://www.accenture.com/in-en/careers/jobsearch or https://careers.rakuten.com">
+                      <label for="matcherCareersUrl">Career portal URL</label>
+                      <input type="url" id="matcherCareersUrl" placeholder="https://careers.example.com">
                     </div>
                     <div class="form-group flex-1">
-                      <label for="matcherRoleQuery">Role Keyword Filter</label>
-                      <input type="text" id="matcherRoleQuery" placeholder="Associate Software Engineer">
+                      <label for="matcherRoleQuery">Role keyword filter</label>
+                      <input type="text" id="matcherRoleQuery" placeholder="Software Engineer">
                     </div>
                     <div class="form-group flex-btn">
-                      <button type="submit" class="btn btn-primary" id="searchRolesBtn">
-                        <span>🔍 Crawl Portal DOM</span>
-                      </button>
+                      <button type="submit" class="btn btn-primary" id="searchRolesBtn">Scan portal</button>
                     </div>
                   </div>
                 </form>
               </details>
 
-              <div class="roles-results" id="rolesResults" style="margin-top: 1.5rem;">
-                <div class="empty-state">Click "Find matching jobs" above or enter a portal link to crawl real job openings.</div>
+              <div class="roles-results" id="rolesResults" style="margin-top: 1.25rem;">
+                <div class="empty-state">Select "Find matching jobs" above or scan a career portal URL.</div>
               </div>
             </div>
           </section>
 
-          <!-- ================= TAB 3: MULTI-RESUME & KNOWLEDGE ================= -->
+          <!-- ================= TAB 3: RÉSUMÉS ================= -->
           <section class="tab-panel" id="tab-resume">
             <div class="panel-header">
-              <h2>Multi-Resume Manager &amp; Knowledge Base</h2>
-              <p>Upload and manage multiple resumes. Switch active resumes anytime—the agent automatically uses the active resume for applications and question answering.</p>
+              <h2>Résumés</h2>
+              <p>Upload and manage multiple PDF résumés. The active résumé is used for matching, tailoring, and form filling.</p>
             </div>
 
             <div class="resume-grid">
               <div class="card glass-card">
-                <div class="card-title">
-                  <span class="icon">📤</span> Upload Resume (PDF)
-                </div>
+                <div class="card-title">Upload résumé (PDF)</div>
 
                 <div class="dropzone" id="resumeDropzone">
-                  <div class="drop-icon">📄</div>
-                  <h4>Drag &amp; drop your resume PDF here</h4>
-                  <p>or click to browse from your computer</p>
+                  <h4>Drop your PDF résumé here</h4>
+                  <p>or click to browse files</p>
                   <input type="file" id="resumeFileInput" accept=".pdf" style="display:none">
                   <span class="file-status" id="uploadStatusText"></span>
                 </div>
 
-                <div class="uploaded-resumes-section" style="margin-top: 1.8rem;">
-                  <h4 style="font-size: 0.95rem; margin-bottom: 0.8rem;">Your Resumes (Select Active Resume)</h4>
+                <div class="uploaded-resumes-section" style="margin-top: 1.5rem;">
+                  <h4 style="font-size: 0.85rem; margin-bottom: 0.7rem; color: var(--ink-muted);">Saved résumés</h4>
                   <div class="resumes-list" id="resumesListContainer"></div>
                 </div>
               </div>
 
               <div class="card glass-card">
-                <div class="card-title">
-                  <span class="icon">🧠</span> Extracted Candidate Knowledge
-                </div>
+                <div class="card-title">Extracted profile data</div>
 
                 <div class="resume-preview-tabs">
                   <div class="preview-section">
-                    <h4>Skills &amp; Technologies</h4>
+                    <h4>Skills</h4>
                     <div class="tags-container" id="skillsContainer">
-                      <span class="placeholder-text">Upload a resume to preview skills</span>
+                      <span class="placeholder-text">Upload a résumé to view skills</span>
                     </div>
                   </div>
 
                   <div class="preview-section">
                     <h4>Education</h4>
                     <div id="educationContainer" class="list-cards">
-                      <span class="placeholder-text">Upload a resume to preview education</span>
+                      <span class="placeholder-text">Upload a résumé to view education</span>
                     </div>
                   </div>
 
                   <div class="preview-section">
-                    <h4>Projects &amp; Work Highlights</h4>
+                    <h4>Projects &amp; experience</h4>
                     <div id="projectsContainer" class="list-cards">
-                      <span class="placeholder-text">Upload a resume to preview projects</span>
+                      <span class="placeholder-text">Upload a résumé to view projects</span>
                     </div>
                   </div>
                 </div>
@@ -1091,92 +980,49 @@
             </div>
           </section>
 
-          <!-- ================= TAB 4: PROFILE & FALLBACKS ================= -->
+          <!-- ================= TAB 4: PROFILE ================= -->
           <section class="tab-panel" id="tab-profile">
             <div class="panel-header">
-              <h2>Personal Profile &amp; Fallback Questionnaire</h2>
-              <p>Enterprise forms (Rakuten, Workday, Taleo) ask about birth dates, notice periods, and work authorization. Save this once so your agent answers truthfully.</p>
+              <h2>Profile &amp; Preferences</h2>
+              <p>Maintain fallback answers and portal credentials used across multi-step employer forms.</p>
             </div>
 
             <div class="card glass-card">
               <form id="profileForm">
                 <div class="resume-extracted-banner">
                   <div class="banner-title">
-                    <span class="badge badge-success">✨ AUTO-EXTRACTED FROM RESUME</span>
-                    <p>The agent retrieves these directly from your active resume.</p>
+                    <span class="badge badge-success">EXTRACTED FROM RÉSUMÉ</span>
                   </div>
 
                   <div class="extracted-fields-grid">
-                    <div class="extracted-pill">
-                      <span class="pill-label">Full Name:</span>
-                      <span class="pill-value" id="displayFullName">Extracted from resume</span>
-                    </div>
-                    <div class="extracted-pill">
-                      <span class="pill-label">Email:</span>
-                      <span class="pill-value" id="displayEmail"></span>
-                    </div>
-                    <div class="extracted-pill">
-                      <span class="pill-label">Phone:</span>
-                      <span class="pill-value" id="displayPhone">Extracted from resume</span>
-                    </div>
-                    <div class="extracted-pill">
-                      <span class="pill-label">LinkedIn:</span>
-                      <span class="pill-value" id="displayLinkedin">Extracted from resume</span>
-                    </div>
-                    <div class="extracted-pill">
-                      <span class="pill-label">GitHub:</span>
-                      <span class="pill-value" id="displayGithub">Extracted from resume</span>
-                    </div>
-                    <div class="extracted-pill">
-                      <span class="pill-label">Portfolio:</span>
-                      <span class="pill-value" id="displayPortfolio">Extracted from resume</span>
-                    </div>
+                    <div class="extracted-pill"><span class="pill-label">Full name</span><span class="pill-value" id="displayFullName">—</span></div>
+                    <div class="extracted-pill"><span class="pill-label">Email</span><span class="pill-value" id="displayEmail">—</span></div>
+                    <div class="extracted-pill"><span class="pill-label">Phone</span><span class="pill-value" id="displayPhone">—</span></div>
+                    <div class="extracted-pill"><span class="pill-label">LinkedIn</span><span class="pill-value" id="displayLinkedin">—</span></div>
+                    <div class="extracted-pill"><span class="pill-label">GitHub</span><span class="pill-value" id="displayGithub">—</span></div>
+                    <div class="extracted-pill"><span class="pill-label">Portfolio</span><span class="pill-value" id="displayPortfolio">—</span></div>
                   </div>
 
                   <details class="override-details">
-                    <summary>Need to edit or override resume contact info?</summary>
+                    <summary>Edit contact details</summary>
                     <div class="form-row" style="margin-top: 1rem;">
-                      <div class="form-group">
-                        <label for="fullName">Full Name</label>
-                        <input type="text" id="fullName">
-                      </div>
-                      <div class="form-group">
-                        <label for="email">Email</label>
-                        <input type="email" id="email">
-                      </div>
-                      <div class="form-group">
-                        <label for="phone">Phone Number</label>
-                        <input type="tel" id="phone">
-                      </div>
+                      <div class="form-group"><label for="fullName">Full name</label><input type="text" id="fullName"></div>
+                      <div class="form-group"><label for="email">Email</label><input type="email" id="email"></div>
+                      <div class="form-group"><label for="phone">Phone</label><input type="tel" id="phone"></div>
                     </div>
                     <div class="form-row">
-                      <div class="form-group">
-                        <label for="linkedinUrl">LinkedIn URL</label>
-                        <input type="url" id="linkedinUrl" placeholder="https://linkedin.com/in/username">
-                      </div>
-                      <div class="form-group">
-                        <label for="githubUrl">GitHub URL</label>
-                        <input type="url" id="githubUrl" placeholder="https://github.com/username">
-                      </div>
-                      <div class="form-group">
-                        <label for="portfolioUrl">Portfolio / Website</label>
-                        <input type="url" id="portfolioUrl" placeholder="https://myportfolio.dev">
-                      </div>
+                      <div class="form-group"><label for="linkedinUrl">LinkedIn URL</label><input type="url" id="linkedinUrl"></div>
+                      <div class="form-group"><label for="githubUrl">GitHub URL</label><input type="url" id="githubUrl"></div>
+                      <div class="form-group"><label for="portfolioUrl">Portfolio URL</label><input type="url" id="portfolioUrl"></div>
                     </div>
-                    <div class="form-group">
-                      <label for="currentCity">Current City &amp; State</label>
-                      <input type="text" id="currentCity" placeholder="City, State">
-                    </div>
+                    <div class="form-group"><label for="currentCity">Current city</label><input type="text" id="currentCity"></div>
                   </details>
                 </div>
 
-                <h3 class="section-heading" style="margin-top: 2rem;">Required Fallbacks (Information NOT in Resumes)</h3>
-                <p class="section-subtext">Company portals ask about birth dates, notice periods, and work authorization. Fill these once below so your agent answers with 100% truthfulness.</p>
+                <h3 class="section-heading" style="margin-top: 1.75rem;">Application fallbacks</h3>
+                <p class="section-subtext">Fields not typically listed on a résumé.</p>
                 <div class="form-row">
-                  <div class="form-group">
-                    <label for="dateOfBirth">Date of Birth <span class="req">*</span></label>
-                    <input type="date" id="dateOfBirth">
-                  </div>
+                  <div class="form-group"><label for="dateOfBirth">Date of birth</label><input type="date" id="dateOfBirth"></div>
                   <div class="form-group">
                     <label for="gender">Gender</label>
                     <select id="gender">
@@ -1186,20 +1032,17 @@
                       <option value="Prefer not to say">Prefer not to say</option>
                     </select>
                   </div>
-                  <div class="form-group">
-                    <label for="panCard">PAN Card / National ID</label>
-                    <input type="text" id="panCard" placeholder="e.g. ABCDE1234F" style="text-transform: uppercase;">
-                  </div>
+                  <div class="form-group"><label for="panCard">National ID / PAN</label><input type="text" id="panCard" style="text-transform: uppercase;"></div>
                 </div>
 
-                <h3 class="section-heading">Preferences &amp; Eligibility</h3>
+                <h3 class="section-heading">Eligibility &amp; preferences</h3>
                 <div class="form-row">
                   <div class="form-group"><label for="graduationYear">Graduation year</label><input type="number" id="graduationYear" min="2000" max="2099" placeholder="2028"></div>
-                  <div class="form-group"><label for="targetRegion">Target region</label><input id="targetRegion" placeholder="Pune or India"></div>
+                  <div class="form-group"><label for="targetRegion">Target region</label><input id="targetRegion" placeholder="Bengaluru or India"></div>
                 </div>
                 <div class="form-row">
                   <div class="form-group">
-                    <label for="experienceLevel">Experience Level</label>
+                    <label for="experienceLevel">Experience level</label>
                     <select id="experienceLevel">
                       <option value="Fresher (0-1 YOE)">Fresher (0-1 YOE)</option>
                       <option value="Junior (1-3 YOE)">Junior (1-3 YOE)</option>
@@ -1207,91 +1050,76 @@
                     </select>
                   </div>
                   <div class="form-group">
-                    <label for="noticePeriodDays">Notice Period</label>
+                    <label for="noticePeriodDays">Notice period</label>
                     <select id="noticePeriodDays">
-                      <option value="0">Immediate Joiner (0 days)</option>
-                      <option value="15">15 Days</option>
-                      <option value="30">30 Days</option>
-                      <option value="60">60 Days</option>
+                      <option value="0">Immediate (0 days)</option>
+                      <option value="15">15 days</option>
+                      <option value="30">30 days</option>
+                      <option value="60">60 days</option>
                     </select>
                   </div>
                   <div class="form-group">
-                    <label for="requiresSponsorship">Requires Visa Sponsorship?</label>
+                    <label for="requiresSponsorship">Visa sponsorship</label>
                     <select id="requiresSponsorship">
-                      <option value="false">No (Authorized to work)</option>
-                      <option value="true">Yes (Require sponsorship)</option>
+                      <option value="false">No</option>
+                      <option value="true">Yes</option>
                     </select>
                   </div>
                 </div>
 
                 <div class="form-row">
                   <div class="form-group">
-                    <label for="willingToRelocate">Willing to Relocate?</label>
+                    <label for="willingToRelocate">Willing to relocate</label>
                     <select id="willingToRelocate">
                       <option value="true">Yes</option>
                       <option value="false">No</option>
                     </select>
                   </div>
                   <div class="form-group">
-                    <label for="remotePreference">Workplace Preference</label>
+                    <label for="remotePreference">Workplace preference</label>
                     <select id="remotePreference">
-                      <option value="Flexible">Flexible (Remote, Hybrid or Onsite)</option>
-                      <option value="Remote">Remote Only</option>
+                      <option value="Flexible">Flexible</option>
+                      <option value="Remote">Remote only</option>
                       <option value="Hybrid">Hybrid</option>
                       <option value="Onsite">Onsite</option>
                     </select>
                   </div>
-                  <div class="form-group">
-                    <label for="preferredRoles">Preferred Roles (Comma-separated)</label>
-                    <input type="text" id="preferredRoles" placeholder="Software Engineer, Frontend Developer, Full Stack Developer">
-                  </div>
+                  <div class="form-group"><label for="preferredRoles">Preferred roles</label><input type="text" id="preferredRoles" placeholder="Software Engineer, Full Stack Developer"></div>
                 </div>
 
-                <h3 class="section-heading" style="margin-top: 1.5rem;">Job Portal &amp; Workday Credentials</h3>
-                <p class="section-subtext">The email and default password used by your agent when creating accounts or signing into company portals (Workday, Taleo, etc.).</p>
+                <h3 class="section-heading" style="margin-top: 1.25rem;">Portal credentials</h3>
+                <p class="section-subtext">Used when creating or signing into employer portals such as Workday.</p>
                 <div class="form-row">
-                  <div class="form-group">
-                    <label for="credAccountEmail">Portal Login Email</label>
-                    <input type="email" id="credAccountEmail" value="">
-                  </div>
-                  <div class="form-group">
-                    <label for="credDefaultPassword">Default Portal Password <span class="text-muted">(Optional - agent will prompt if left blank)</span></label>
-                    <input type="password" id="credDefaultPassword" placeholder="e.g. Shivam#2028">
-                  </div>
+                  <div class="form-group"><label for="credAccountEmail">Login email</label><input type="email" id="credAccountEmail" value=""></div>
+                  <div class="form-group"><label for="credDefaultPassword">Default password (optional)</label><input type="password" id="credDefaultPassword"></div>
                 </div>
 
                 <div class="form-actions">
-                  <button type="submit" class="btn btn-primary" id="saveProfileBtn">
-                    💾 Save Profile &amp; Fallbacks
-                  </button>
+                  <button type="submit" class="btn btn-primary" id="saveProfileBtn">Save profile</button>
                 </div>
               </form>
             </div>
           </section>
 
-          <!-- ================= TAB 5: API KEY FAILOVER POOL ================= -->
+          <!-- ================= TAB 5: API KEYS ================= -->
           <section class="tab-panel" id="tab-apikeys">
             <div class="panel-header">
-              <h2>Google Gemini Multi-API Key Failover Pool</h2>
-              <p>Add 1, 2, 3 or more free Google Gemini API keys. If one key hits the rate limit (HTTP 429), the agent rotates to the next key without dropping context or crashing.</p>
+              <h2>API Keys</h2>
+              <p>Configure Google Gemini API keys for automatic failover when rate limits occur.</p>
             </div>
 
             <div class="card glass-card">
-              <div class="card-title">
-                <span class="icon">➕</span> Add Gemini API Keys (Single or Batch)
-              </div>
+              <div class="card-title">Add Gemini API keys</div>
               <form id="addApiKeyForm" class="key-add-form">
                 <div class="form-group">
-                  <label for="newApiKeyInput">Paste 1 or Multiple Gemini API Keys (Separated by commas, spaces, or new lines)</label>
-                  <textarea id="newApiKeyInput" rows="3" placeholder="Paste all your keys at once:&#10;AIzaSyA123...&#10;AIzaSyB456...&#10;AIzaSyC789..." required style="resize: vertical; font-family: monospace; font-size: 0.88rem;"></textarea>
+                  <label for="newApiKeyInput">Paste one or more keys (separated by commas or new lines)</label>
+                  <textarea id="newApiKeyInput" rows="3" placeholder="AIzaSy..." required style="resize: vertical; font-family: var(--font-mono); font-size: 0.84rem;"></textarea>
                 </div>
-                <button type="submit" class="btn btn-primary" style="width: auto; padding: 0.8rem 1.8rem;">
-                  ➕ Add All Keys to Pool
-                </button>
-                <small class="helper-text" style="margin-top: 0.8rem;">💡 Get 100% free API keys from <a href="https://aistudio.google.com/app/apikey" target="_blank">Google AI Studio</a>.</small>
+                <button type="submit" class="btn btn-primary">Add keys</button>
+                <small class="helper-text" style="display:block; margin-top: 0.7rem; color: var(--ink-muted);">Create keys in <a href="https://aistudio.google.com/app/apikey" target="_blank">Google AI Studio</a>.</small>
               </form>
 
-              <h3 class="section-heading" style="margin-top: 2rem;">Active API Keys in Pool</h3>
+              <h3 class="section-heading" style="margin-top: 1.75rem;">Configured keys</h3>
               <div class="api-keys-list" id="apiKeysList"></div>
             </div>
           </section>
@@ -1301,27 +1129,27 @@
     </div>
   </section>
 
-  <!-- Full Screen Snapshot Lightbox Modal -->
+  <!-- Lightbox Modal -->
   <div class="lightbox-modal hidden" id="snapshotLightboxModal">
     <div class="lightbox-overlay" id="lightboxOverlay"></div>
     <div class="lightbox-dialog glass-card">
       <div class="lightbox-header">
         <div class="lightbox-header-titles">
           <div class="lightbox-badge-row">
-            <span class="badge badge-accent" id="lightboxBadge">STEP PROOF</span>
+            <span class="badge badge-accent" id="lightboxBadge">SNAPSHOT</span>
             <span class="lightbox-timestamp" id="lightboxTimestamp">12:00:00 PM</span>
           </div>
-          <h3 id="lightboxTitle">Snapshot Title</h3>
+          <h3 id="lightboxTitle">Snapshot</h3>
           <p id="lightboxAction">Action details</p>
         </div>
-        <button type="button" class="lightbox-close-btn" id="lightboxCloseBtn" title="Close Preview">✕</button>
+        <button type="button" class="lightbox-close-btn" id="lightboxCloseBtn">✕</button>
       </div>
       <div class="lightbox-body">
-        <img id="lightboxImage" src="" alt="Full Resolution Proof Preview" />
+        <img id="lightboxImage" src="" alt="Snapshot preview" />
       </div>
       <div class="lightbox-footer">
-        <a id="lightboxDownloadBtn" href="" download class="btn btn-secondary btn-sm">💾 Download Image</a>
-        <button type="button" class="btn btn-primary btn-sm" id="lightboxDoneBtn">Close Preview</button>
+        <a id="lightboxDownloadBtn" href="" download class="btn btn-secondary btn-sm">Download</a>
+        <button type="button" class="btn btn-primary btn-sm" id="lightboxDoneBtn">Close</button>
       </div>
     </div>
   </div>

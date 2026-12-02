@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (inp) inp.checked = true;
       }
       if (modeCardAuto) modeCardAuto.classList.remove('selected');
-      if (currentModeBadge) currentModeBadge.textContent = '🛡️ Verification Mode';
+      if (currentModeBadge) currentModeBadge.textContent = 'Review mode';
     } else {
       if (modeCardAuto) {
         modeCardAuto.classList.add('selected');
@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (inp) inp.checked = true;
       }
       if (modeCardReview) modeCardReview.classList.remove('selected');
-      if (currentModeBadge) currentModeBadge.textContent = '⚡ Full Auto-Pilot';
+      if (currentModeBadge) currentModeBadge.textContent = 'Auto-submit';
     }
   }
 
@@ -129,11 +129,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnResumeSession = document.getElementById('btnResumeSession');
   const btnCancelSession = document.getElementById('btnCancelSession');
 
-  if (btnToggleAuthPass && authPasswordInput) {
+    if (btnToggleAuthPass && authPasswordInput) {
     btnToggleAuthPass.addEventListener('click', () => {
       const isPass = authPasswordInput.type === 'password';
       authPasswordInput.type = isPass ? 'text' : 'password';
-      btnToggleAuthPass.textContent = isPass ? '🙈' : '👁️';
+      btnToggleAuthPass.textContent = isPass ? 'Hide' : 'Show';
     });
   }
 
@@ -151,7 +151,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const targetBtn = action === 'CREATE_ACCOUNT' ? btnSubmitAuthCredentials : btnSignInInstead;
     if (targetBtn) {
       targetBtn.disabled = true;
-      targetBtn.innerHTML = '<span>⏳ Submitting...</span>';
+      targetBtn.textContent = 'Submitting...';
     }
 
     try {
@@ -164,14 +164,14 @@ document.addEventListener('DOMContentLoaded', () => {
       if (data.success) {
         if (authGateFormSection) authGateFormSection.classList.add('hidden');
         if (authGateVerifySection) authGateVerifySection.classList.remove('hidden');
-        if (authGateDesc) authGateDesc.textContent = 'Account credentials submitted! Processing registration...';
+        if (authGateDesc) authGateDesc.textContent = 'Credentials submitted. Processing sign-in...';
       }
     } catch (err) {
       alert('Failed to submit credentials: ' + err.message);
     } finally {
       if (targetBtn) {
         targetBtn.disabled = false;
-        targetBtn.innerHTML = action === 'CREATE_ACCOUNT' ? '🚀 Create Account & Proceed Application' : '🔑 Sign In With This Password';
+        targetBtn.textContent = action === 'CREATE_ACCOUNT' ? 'Create account & continue' : 'Sign in with password';
       }
     }
   }
@@ -196,7 +196,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       } catch (e) {} finally {
         btnResumeAuth.disabled = false;
-        btnResumeAuth.textContent = "✅ I've Completed Sign-In / Verified Code - Continue";
+        btnResumeAuth.textContent = 'Continue application';
       }
     });
   }
@@ -260,7 +260,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!confirmCancel) return;
 
       btnCancelSession.disabled = true;
-      btnCancelSession.innerHTML = '<span>⏳ Stopping...</span>';
+      btnCancelSession.textContent = 'Stopping...';
       try {
         const res = await fetch('/api/session/cancel', { method: 'POST' });
         const data = await res.json();
@@ -281,7 +281,7 @@ document.addEventListener('DOMContentLoaded', () => {
         alert('Failed to cancel session: ' + err.message);
       } finally {
         btnCancelSession.disabled = false;
-        btnCancelSession.innerHTML = '<span>⏹️ Cancel</span>';
+        btnCancelSession.textContent = 'Cancel';
       }
     });
   }
@@ -296,7 +296,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!jobUrl) return alert('Please enter a job or career URL');
 
     startApplyBtn.disabled = true;
-    startApplyBtn.innerHTML = '<span>⏳ Agent Initializing...</span>';
+    startApplyBtn.innerHTML = '<span class="action-arrow">...</span>';
     reviewContainer.classList.add('hidden');
     if (errorDiagnosticCard) errorDiagnosticCard.classList.add('hidden');
     if (authGateCard) authGateCard.classList.add('hidden');
@@ -1737,7 +1737,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (btnToggleInspector && chatWorkspaceGrid) {
     btnToggleInspector.addEventListener('click', () => {
-      chatWorkspaceGrid.classList.toggle('inspector-collapsed');
+      const collapsed = chatWorkspaceGrid.classList.toggle('inspector-collapsed');
+      btnToggleInspector.classList.toggle('is-open', !collapsed);
     });
   }
 
@@ -1749,17 +1750,35 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const btnMobileInspector = document.getElementById('btnMobileInspector');
   if (btnMobileInspector && chatInspector) {
-    btnMobileInspector.addEventListener('click', () => chatInspector.classList.toggle('mobile-open'));
+    btnMobileInspector.addEventListener('click', () => {
+      if (chatWorkspaceGrid) chatWorkspaceGrid.classList.remove('inspector-collapsed');
+      chatInspector.classList.toggle('mobile-open');
+    });
   }
 
-  ['btnComposerAddResume', 'btnChatUploadResume'].forEach(id => {
-    const btn = document.getElementById(id);
-    if (btn) {
-      btn.addEventListener('click', () => {
-        if (resumeFileInput) resumeFileInput.click();
-      });
-    }
-  });
+  const btnComposerMenuToggle = document.getElementById('btnComposerMenuToggle');
+  const composerQuickMenu = document.getElementById('composerQuickMenu');
+  if (btnComposerMenuToggle && composerQuickMenu) {
+    btnComposerMenuToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      composerQuickMenu.classList.toggle('hidden');
+    });
+    document.addEventListener('click', (e) => {
+      if (!composerQuickMenu.contains(e.target) && e.target !== btnComposerMenuToggle) {
+        composerQuickMenu.classList.add('hidden');
+      }
+    });
+    composerQuickMenu.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => composerQuickMenu.classList.add('hidden'));
+    });
+  }
+
+  const btnChatUploadResume = document.getElementById('btnChatUploadResume');
+  if (btnChatUploadResume) {
+    btnChatUploadResume.addEventListener('click', () => {
+      if (resumeFileInput) resumeFileInput.click();
+    });
+  }
 
   if (chatInput) {
     chatInput.addEventListener('input', () => {
