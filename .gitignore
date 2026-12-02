@@ -7,6 +7,8 @@ data/sessions/*
 data/browser_profile/
 data/keys.json
 data/answer_history.json
+data/users.json
+data/auth_sessions.json
 screenshots/
 logs/
 .DS_Store
